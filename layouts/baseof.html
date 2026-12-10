@@ -39,6 +39,12 @@
   {{ block "corpo" . }}{{ end }}
 </main>
 
+{{/* La macchina da cui esce il foglio. Il foglio bianco del sito e' la
+     carta: finisce qui dentro, dove la carta dell'immagine lo continua. */}}
+<div class="macchina" aria-hidden="true">
+  <img src="{{ "img/macchina.png" | relURL }}" alt="" width="1942" height="809" loading="lazy">
+</div>
+
 <footer class="piede">
   <p>&copy; {{ now.Year }} Heliophobia &mdash; Tutti i diritti riservati.
      &middot; <a href="{{ "/contatti/" | relURL }}">Contatti</a></p>

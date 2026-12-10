@@ -238,3 +238,38 @@ il testo accanto a un'immagine finirebbe in un filo di spazio illeggibile.
 
 I titoli `h2` e `h3` ricominciano sempre sotto un'immagine, non le si
 affiancano mai.
+
+## La macchina da scrivere in fondo
+
+`static/img/macchina.png`, 133 KB. Il foglio bianco del sito e' la carta
+infilata nel rullo: in fondo alla pagina la carta dell'immagine lo
+continua e si vede da dove esce.
+
+Perche' il bianco continui senza scalino servono tre numeri, tutti
+misurati sull'immagine e non scelti:
+
+    la carta dentro l'immagine e' larga il 61,9%
+      -> l'immagine va 1/0,619 = 1,6155 volte il foglio del sito.
+         La macchina sporge dai due lati, come una macchina vera e' piu'
+         larga del foglio che ci infili. Ai lati si taglia: la cornice
+         ha overflow hidden, cosi' non fa scorrere la pagina.
+
+    la carta scende per l'8,2% dell'altezza
+      -> di tanto l'immagine risale sopra il foglio, cosi' i due bianchi
+         si sovrappongono invece di accostarsi.
+         0,082 x 0,41658 x 1,6155 = 0,0552 della larghezza del foglio.
+
+    la carta e' centrata allo 0,502 e non allo 0,500
+      -> transform: translateX(-0.232%). Senza, il bordo bianco fa un
+         gradino di tre pixel nel punto della giunzione.
+
+Sotto i 760 px il foglio arriva ai bordi e non c'e' niente da allineare:
+la macchina sta nella finestra e la striscia di carta si nasconde
+(`margin-top: -8.2%`), cosi' il rullo tocca direttamente il fondo del
+foglio. Allineandola come sul desktop si taglierebbero le mani.
+
+Il pezzo e' stato generato da un'IA con il prompt in `prompt-pronto.txt`,
+poi corretto: la carnagione era pesca (35 gradi di tinta) contro il
+crema dello scrittore (54 gradi), e la carta era crema invece che
+bianca. Spostata la tinta di 18 gradi e sbiancata la carta, le due
+illustrazioni sembrano della stessa mano.
