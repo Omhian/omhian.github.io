@@ -166,19 +166,29 @@ Per vederla in locale mentre ci lavori:
 
 ## Sfondo
 
-Il nero del fondo porta una grana: `static/img/grana-piu.png`, un tassello
-da 256 px ripetuto, 2,8 KB. E' un'immagine ferma, non un'animazione:
-niente script e niente batteria.
+Il piano di mogano del tavolo su cui sta la macchina da scrivere:
+`static/img/mogano.png`, un tassello da 512 px ripetuto, 64 KB. Nero
+pieno con la fibra appena accennata. E' un'immagine ferma, non
+un'animazione.
 
-La ripetizione non si vede, e il motivo e' proprio che e' debole. Una
-giunta si nota solo se c'e' qualcosa di abbastanza marcato da
-riconoscere; a questo contrasto non c'e'. Se un domani la vuoi piu'
-presente, rigenera il tassello piu' acceso ma sappi che da li' in poi la
-ripetizione comincia a vedersi.
+La fibra e' costruita con sole sinusoidi di frequenza intera: qualunque
+cosa fatta cosi' si richiude da sola ai bordi del tassello, quindi la
+ripetizione non ha giuntura. Con una fotografia di legno non si
+potrebbe, e la giunta si vedrebbe a ogni ripetizione. Verificato: su una
+pagina alta 1400 px il salto di luminosita' piu' forte fra due righe
+vale 2,5 su 255, e cade dove c'e' una fibra, non sul bordo del tassello.
 
-Si vede solo nei margini laterali, dietro la testata e sotto il piede: il
-foglio bianco e' opaco e copre il centro. Su telefono il foglio arriva ai
-bordi e non si vede quasi niente.
+Si rigenera con `legno.py`. I due parametri che contano sono `forza`
+(quanto la fibra schiarisce verso il mogano) e `pori_forza` (quanto
+scuriscono i trattini). Alzandoli si vede di piu', ma da li' in poi
+comincia a vedersi anche la ripetizione.
+
+Lo sfondo si vede nei margini laterali, dietro la testata e sotto il
+piede: il foglio bianco e' opaco e copre il centro. Su telefono il
+foglio arriva ai bordi e non si vede quasi niente.
+
+Prima c'era una grana neutra, `grana-piu.png`. Il file e' rimasto nel
+repo ma non lo usa piu' nessuno.
 
 ## Interlinea
 

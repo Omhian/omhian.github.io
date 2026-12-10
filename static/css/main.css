@@ -32,10 +32,12 @@ html{ -webkit-text-size-adjust: 100%; }
 
 body{
   margin: 0;
-  /* Tassello da 256 px ripetuto: a questo contrasto la giunta non si
-     vede, perche' non c'e' niente di abbastanza marcato da riconoscere.
-     2,8 KB, scaricato una volta sola.                                 */
-  background: var(--nero) url("../img/grana-piu.png") repeat;
+  /* Il piano di mogano del tavolo su cui sta la macchina da scrivere:
+     nero pieno con la fibra appena accennata. Tassello da 512 px che si
+     ripete senza giunta perche' la fibra e' fatta di sole sinusoidi a
+     frequenza intera, che si richiudono da sole ai bordi. Con una
+     fotografia di legno la giunta si vedrebbe a ogni ripetizione.     */
+  background: var(--nero) url("../img/mogano.png") repeat;
   color: var(--inchiostro);
   font-family: 'Anonymous Pro', ui-monospace, Menlo, monospace;
   font-size: var(--corpo);
@@ -45,8 +47,11 @@ body{
 /* ---------- testata ---------- */
 
 /* niente fondo proprio: altrimenti coprirebbe la grana del body */
-.testata{ padding: calc(var(--riga)*2) 1rem calc(var(--riga)*1.5); text-align: center; }
-.marchio{ display: inline-block; width: 100%; max-width: calc(var(--colonne) + var(--margine)*2); }
+.testata{ padding: calc(var(--riga)*1.5) 1rem 0; text-align: center; }
+/* block e non inline-block: da inline si porta dietro lo spazio
+   della riga di testo sotto la base, e sotto al marchio si apriva un
+   vuoto che non veniva da nessun margine */
+.marchio{ display: block; margin: 0 auto; width: 100%; max-width: calc(var(--colonne) + var(--margine)*2); }
 .marchio svg,
 .marchio img{ display: block; width: 100%; height: auto; }
 
