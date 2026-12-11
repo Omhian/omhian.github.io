@@ -352,28 +352,28 @@ p code{ background: #EDEDE5; padding: 0 0.3ch; }
    accostarsi.  0,082 x 0,41658 x 1,6155 = 0,0552                      */
 
 .macchina{
+  /* La larghezza VERA del foglio, non quella massima: su schermo
+     stretto il foglio non arriva al suo massimo, si ferma alla
+     finestra. Prima qui c'era solo il massimo, quindi su telefono la
+     macchina veniva calcolata per un foglio piu' largo di quello che
+     c'era davvero e la carta non combaciava.                         */
+  --foglio-largo: min(100%, var(--colonne) + var(--margine) * 2);
+
   display: flex; justify-content: center;
   overflow: hidden;                 /* la macchina puo' essere piu' larga
                                        della finestra: si taglia ai lati,
                                        non fa scorrere la pagina         */
-  margin-top: calc((var(--colonne) + var(--margine)*2) * -0.0552);
+  margin-top: calc(var(--foglio-largo) * -0.0552);
 }
 .macchina img{
   display: block; height: auto; max-width: none;
-  width: calc((var(--colonne) + var(--margine)*2) * 1.6155);
+  width: calc(var(--foglio-largo) * 1.6155);
   /* la carta disegnata non e' centrata esatta nell'immagine: sta allo
      0,232% a destra. Senza questo, il bordo bianco fa un gradino di tre
      pixel dove il foglio del sito passa alla carta dell'immagine. */
   transform: translateX(-0.232%);
 }
 
-@media (max-width: 760px){
-  /* Qui il foglio arriva ai bordi, quindi non c'e' niente da allineare:
-     la macchina sta nella finestra e la striscia di carta si nasconde,
-     cosi' il rullo tocca direttamente il fondo del foglio. */
-  .macchina{ margin-top: 0; }
-  .macchina img{ width: 100%; margin-top: -8.2%; }
-}
 
 .piede{
   padding: calc(var(--riga)*2) 1rem calc(var(--riga)*3);

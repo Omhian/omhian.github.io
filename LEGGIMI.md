@@ -326,7 +326,8 @@ di andarsene. Tre manopole, in `:root`:
 Il foglio risale di `--corsa + --sotto`: deve recuperare tutta la
 corsa, che altrimenti si vedrebbe come una fascia di mogano vuoto.
 
-Su schermo stretto foto e corsa scendono a 17 e 7 righe: li' il foglio
+Su schermo stretto foto, corsa e sovrapposizione scendono a 12, 7 e 4
+righe: li' il foglio
 copre quasi tutta la finestra, la foto ai lati non si vedrebbe
 comunque, e tenerla alta sarebbe solo strada da scorrere prima di
 arrivare al pezzo.
@@ -370,10 +371,24 @@ misurati sull'immagine e non scelti:
       -> transform: translateX(-0.232%). Senza, il bordo bianco fa un
          gradino di tre pixel nel punto della giunzione.
 
-Sotto i 760 px il foglio arriva ai bordi e non c'e' niente da allineare:
-la macchina sta nella finestra e la striscia di carta si nasconde
-(`margin-top: -8.2%`), cosi' il rullo tocca direttamente il fondo del
-foglio. Allineandola come sul desktop si taglierebbero le mani.
+Non c'e' piu' una regola a parte per il telefono. Il conto e' lo stesso
+ovunque, perche' parte da `--foglio-largo`, che e' la larghezza **vera**
+del foglio e non quella massima:
+
+```css
+--foglio-largo: min(100%, var(--colonne) + var(--margine) * 2);
+```
+
+Su schermo stretto il foglio non arriva al suo massimo, si ferma alla
+finestra. Prima il conto usava solo il massimo, quindi su telefono la
+macchina veniva calcolata per un foglio piu' largo di quello che c'era
+davvero e la carta non combaciava: la striscia disegnata restava al 62%
+della finestra mentre il foglio la riempiva tutta.
+
+Ora la macchina viene 1,6 volte la finestra e si taglia ai lati —
+restano fuori le manopole del rullo — ma la carta entra nel rullo senza
+scalino, che e' il punto. Misurato: a 390, 430, 768 e 1280 px lo scarto
+fra bordo del foglio e bordo della carta disegnata sta entro 3 px.
 
 Il pezzo e' stato generato da un'IA con il prompt in `prompt-pronto.txt`,
 poi corretto: la carnagione era pesca (35 gradi di tinta) contro il
