@@ -41,9 +41,9 @@
   --margine: calc(var(--riga) * 3);
 
   /* copertina: vedi la sezione omonima piu' sotto */
-  --copertina: calc(var(--riga) * 26);
-  --corsa:     calc(var(--riga) * 14);
-  --sotto:     calc(var(--riga) * 3);
+  --copertina: calc(var(--riga) * 18);   /* 315 px: una fascia, non una schermata */
+  --corsa:     calc(var(--riga) * 12);
+  --sotto:     calc(var(--riga) * 6);    /* un terzo di --copertina */
 }
 
 *{ box-sizing: border-box; }
@@ -236,13 +236,21 @@ hr{
   height: calc(var(--riga) * var(--righe, 12));
 }
 /* La didascalia puo' andare a capo quanto vuole: ogni sua riga e' alta
-   una riga di griglia, quindi il conto torna comunque. Tagliarla a
-   lunghezza fissa farebbe sparire parole.                            */
+   una riga di griglia, quindi il conto torna comunque.
+
+   Niente padding che le rubi spazio: sotto un'immagine larga il 38% di
+   una colonna da 588 px restano 223 px, cioe' una trentina di
+   caratteri, e cinquanta di padding se ne mangiavano un quarto per
+   niente. Anche la spaziatura fra lettere scende: a questo corpo e a
+   questa larghezza 0,08em costava quasi una parola per riga.
+
+   hyphens: auto perche' qui le parole lunghe dell'italiano non hanno
+   dove andare, e senza sillabazione una sola parola larga spingerebbe
+   tutte le altre a capo.                                             */
 .lato figcaption{
-  color: #6B6B5E; font-size: 0.75em; letter-spacing: 0.08em;
-  padding-right: var(--margine);
+  color: #6B6B5E; font-size: 0.78em; letter-spacing: 0.03em;
+  hyphens: auto; -webkit-hyphens: auto;
 }
-.lato--sinistra figcaption{ padding-right: 0; padding-left: var(--margine); }
 
 /* un titolo non si affianca mai a un'immagine: ricomincia sotto */
 .foglio h2, .foglio h3{ clear: both; }
@@ -257,7 +265,7 @@ hr{
   margin-bottom: 0;
 }
 .foglio .mezza figcaption{
-  color: #6B6B5E; font-size: 0.75em; letter-spacing: 0.08em;
+  color: #6B6B5E; font-size: 0.78em; letter-spacing: 0.03em;
 }
 
 @media (max-width: 760px){
@@ -265,8 +273,7 @@ hr{
   .lato{ float: none; width: calc(100% + var(--margine) * 2);
          margin: 0 calc(var(--margine) * -1) var(--riga); }
   /* la didascalia rientra a filo del testo, non del bordo al vivo */
-  .lato figcaption,
-  .lato--sinistra figcaption{ padding: 0 var(--margine); }
+  .lato figcaption{ padding: 0 var(--margine); }
 }
 
 /* ---------- separatore di schermata, esplicito ---------- */
@@ -378,6 +385,7 @@ p code{ background: #EDEDE5; padding: 0 0.3ch; }
   /* su uno schermo stretto il foglio copre quasi tutto: la foto ai
      lati non si vedrebbe comunque, e tenerla alta sarebbe solo
      strada da scorrere prima di arrivare al pezzo */
-  :root{ --copertina: calc(var(--riga) * 17); --corsa: calc(var(--riga) * 7); }
+  :root{ --copertina: calc(var(--riga) * 12); --corsa: calc(var(--riga) * 7);
+          --sotto: calc(var(--riga) * 4); }
   .barra ul{ gap: 1.4em; }
 }
