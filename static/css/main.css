@@ -281,18 +281,6 @@ hr{
   color: #6B6B5E; font-size: 0.78em; letter-spacing: 0.03em;
 }
 
-@media (max-width: 760px){
-  /* niente testo in un filo di spazio: a schermo stretto tornano piene */
-  .lato{ float: none; width: calc(100% + var(--margine) * 2);
-         margin: 0 calc(var(--margine) * -1) var(--riga); }
-  /* la didascalia rientra a filo del testo, non del bordo al vivo */
-  .lato figcaption,
-  .lato--sinistra figcaption{ padding: 0 var(--margine); }
-  /* su schermo stretto l'anteprima scende a 6 righe: a 8 si mangiava
-     meta' della riga e al testo non restava niente */
-  .elenco{ --anteprima: calc(var(--riga) * 8); }
-}
-
 /* ---------- separatore di schermata, esplicito ---------- */
 
 .schermata{
@@ -336,12 +324,17 @@ p code{ background: #EDEDE5; padding: 0 0.3ch; }
    con la foto a sinistra risultava spostata rispetto a quella con la
    foto a destra.                                                     */
 .foglio .elenco{ --anteprima: calc(var(--riga) * 11); list-style: none; margin: 0; padding: 0; }
+/* float e non flex: col flex il testo resta incolonnato accanto alla
+   foto per tutta l'altezza della voce, e su schermo stretto gli
+   restano trenta caratteri per riga. Col float il testo gira intorno
+   alla foto e poi RIPRENDE A TUTTA LARGHEZZA sotto, come in un
+   giornale.  flow-root e' quello che fa contenere il float alla voce,
+   se no il bordo sotto passerebbe sopra la foto.                     */
 .elenco li{
-  display: flex; gap: var(--margine); align-items: flex-start;
+  display: flow-root;
   margin: 0 0 var(--riga); padding: 0 0 var(--riga);
   border-bottom: 1px solid #DEDED4; max-width: var(--colonne);
 }
-.elenco li.alterna{ flex-direction: row-reverse; }   /* foto a destra */
 .elenco li:last-child{ border-bottom: 0; }
 /* Il blocco verde dietro la foto. Nasce per sbaglio: era lo sfondo
    :hover dei link, che su uno schermo touch resta attaccato dopo il
@@ -354,8 +347,13 @@ p code{ background: #EDEDE5; padding: 0 0.3ch; }
    con la foto a destra uscirebbe dalla colonna.                      */
 .elenco{ --sfalso: calc(var(--riga) / 2); }
 .elenco .anteprima{
-  flex: 0 0 var(--anteprima); display: block;
-  position: relative;
+  display: block; position: relative;
+  float: left; width: var(--anteprima);
+  margin: 0 var(--margine) var(--riga) 0;
+}
+.elenco li.alterna .anteprima{
+  float: right;
+  margin: 0 0 var(--riga) var(--margine);
 }
 .elenco .anteprima::before{
   content: ""; position: absolute;
@@ -381,7 +379,12 @@ p code{ background: #EDEDE5; padding: 0 0.3ch; }
 }
 /* min-width:0 se no il testo giustificato non si lascia stringere e
    sfonda la riga invece di andare a capo                              */
-.elenco .voce{ flex: 1 1 auto; min-width: 0; }
+/* .foglio h2 ha clear: both, perche' nei pezzi i titoli di paragrafo
+   devono scavalcare le immagini al vivo. Nell'elenco no: il titolo
+   deve stare ACCANTO alla foto, se no la foto resta sola con mezza
+   riga di bianco a fianco. Vale anche per la riga della data.       */
+.elenco .voce{ min-width: 0; }
+.elenco .voce h2{ clear: none; }
 .elenco h2{ margin: 0; font-size: 1.05em; text-transform: none; letter-spacing: 0; }
 .elenco h2 a{ text-decoration: none; }
 .elenco .meta{ margin: 0; }
@@ -453,9 +456,34 @@ p code{ background: #EDEDE5; padding: 0 0.3ch; }
 .piede a{ color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .piede a:hover{ color: var(--arancio); }
 
+/* ---------- schermo stretto ----------
+
+   UN SOLO blocco, e in fondo al foglio. Prima ce n'erano due, uno a
+   meta' file, e le sue regole perdevano contro quelle scritte dopo con
+   la stessa specificita': l'anteprima restava a 11 righe anche sul
+   telefono. A parita' di specificita' vince l'ultima regola scritta,
+   anche dentro una media query.                                      */
+
 @media (max-width: 760px){
   /* niente fermi del margine: il foglio e' gia' stretto quanto lo
      schermo, e rientrare ancora lascerebbe un filo di testo */
   :root{ --margine: var(--riga); }
   .barra ul{ gap: 1.4em; }
+
+  /* niente testo in un filo di spazio: a schermo stretto le immagini
+     al vivo tornano piene */
+  .lato{ float: none; width: calc(100% + var(--margine) * 2);
+         margin: 0 calc(var(--margine) * -1) var(--riga); }
+  /* la didascalia rientra a filo del testo, non del bordo al vivo */
+  .lato figcaption,
+  .lato--sinistra figcaption{ padding: 0 var(--margine); }
+
+  /* l'anteprima scende da 11 a 8 righe: a 11 si mangiava meta' della
+     riga e al testo accanto non restava niente */
+  .foglio .elenco{ --anteprima: calc(var(--riga) * 8); }
+  /* accanto alla foto restano una trentina di caratteri: giustificare
+     li' apre voragini fra le parole, quindi nell'elenco si allinea a
+     sinistra. Sotto la foto il testo riprende largo, ma cambiare
+     allineamento a meta' paragrafo non si puo' e non si vorrebbe. */
+  .foglio .elenco .voce{ text-align: left; hyphens: none; }
 }

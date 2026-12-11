@@ -400,9 +400,30 @@ Non c'e' niente da scrivere nell'articolo: basta che abbia
 pezzo. Il ritaglio lo fa il CSS con `object-fit: cover`, quindi da
 un'immagine 4:1 resta la fascia centrale.
 
-L'anteprima e' alta 8 righe (6 su schermo stretto), quindi cade sulla
-griglia come tutto il resto, ed essendo piu' alta del testo e' lei a
-dare l'altezza della voce: le voci vengono tutte uguali.
+L'anteprima e' alta 11 righe (8 su schermo stretto), quindi cade sulla
+griglia come tutto il resto.
+
+### Il testo gira intorno alla foto
+
+La foto e' un **float**, non una colonna di flex. Col flex il testo
+restava incolonnato accanto alla foto per tutta l'altezza della voce, e
+su schermo stretto gli rimanevano trenta caratteri per riga, giustificati:
+voragini fra le parole. Col float il testo gira intorno alla foto e poi
+riprende a tutta larghezza sotto, come in un giornale.
+
+Due cose che servono perche' funzioni:
+
+`display: flow-root` sulla voce, se no il float non e' contenuto e il
+bordo sotto passa sopra la foto.
+
+`clear: none` sul titolo dell'elenco. `.foglio h2` ha `clear: both`,
+perche' nei pezzi i titoli di paragrafo devono scavalcare le immagini
+al vivo; nell'elenco quel clear faceva scendere il titolo sotto la
+foto, che restava sola con mezza riga di bianco a fianco.
+
+Su schermo stretto l'elenco si allinea a sinistra invece che
+giustificato: accanto alla foto restano una trentina di caratteri, e
+li' giustificare apre voragini.
 
 ### L'alternanza conta solo gli articoli con la foto
 
