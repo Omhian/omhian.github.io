@@ -45,9 +45,11 @@
      non e' un numero fisso, segue dalla larghezza della finestra e dal
      rapporto dell'immagine. Cosi' su uno schermo stretto non si perde
      meta' foto, che e' quello che succedeva con un'altezza fissa.
-     Se cambi copertina con una di proporzioni diverse, cambia il
-     rapporto qui e basta.                                            */
-  --copertina-rapporto: 4.05;
+     Il rapporto NON deve per forza essere quello dell'immagine: se e'
+     piu' largo, l'immagine viene ritagliata sopra e sotto. A 4,05 su
+     un'immagine 16:9 si perdeva il 56% dell'altezza e sembrava
+     schiacciata. A 2,5 se ne perde il 29%.                           */
+  --copertina-rapporto: 2.5;
   --copertina: calc(100vw / var(--copertina-rapporto));
   --sotto:     calc(var(--copertina) / 3);                 /* il foglio sale di un terzo */
   --corsa:     calc(var(--copertina) - var(--sotto));
@@ -467,6 +469,14 @@ p code{ background: #EDEDE5; padding: 0 0.3ch; }
 @media (max-width: 760px){
   /* niente fermi del margine: il foglio e' gia' stretto quanto lo
      schermo, e rientrare ancora lascerebbe un filo di testo */
+  /* Su telefono il corpo del testo non segue piu' la larghezza della
+     finestra: a 1,95vw finiva sul minimo di 12,5 px, che su uno
+     schermo tenuto a trenta centimetri dagli occhi e' troppo piccolo.
+     Qui la colonna e' stretta per forza, quindi tanto vale leggere
+     comodi: a 16 px la riga tiene una cinquantina di caratteri, che
+     e' dentro la misura consigliata — meglio che sul desktop.       */
+  :root{ --corpo: 16px; }
+
   :root{ --margine: var(--riga); }
   .barra ul{ gap: 1.4em; }
 
@@ -480,7 +490,9 @@ p code{ background: #EDEDE5; padding: 0 0.3ch; }
 
   /* l'anteprima scende da 11 a 8 righe: a 11 si mangiava meta' della
      riga e al testo accanto non restava niente */
-  .foglio .elenco{ --anteprima: calc(var(--riga) * 8); }
+  /* 6 righe e non 8: col corpo a 16 px la riga e' piu' alta, e a 8
+     l'anteprima si mangiava meta' della larghezza */
+  .foglio .elenco{ --anteprima: calc(var(--riga) * 6); }
   /* accanto alla foto restano una trentina di caratteri: giustificare
      li' apre voragini fra le parole, quindi nell'elenco si allinea a
      sinistra. Sotto la foto il testo riprende largo, ma cambiare
