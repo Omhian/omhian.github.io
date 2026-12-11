@@ -250,7 +250,13 @@ hr{
 .lato figcaption{
   color: #6B6B5E; font-size: 0.78em; letter-spacing: 0.03em;
   hyphens: auto; -webkit-hyphens: auto;
+  /* Rientro dal lato al vivo, se no la didascalia parte dal bordo del
+     foglio e non si allinea a niente: l'immagine puo' sbordare, il
+     testo no. Costa larghezza a una colonna gia' stretta, ma
+     l'allineamento viene prima.                                      */
+  padding-right: var(--margine);
 }
+.lato--sinistra figcaption{ padding-right: 0; padding-left: var(--margine); }
 
 /* un titolo non si affianca mai a un'immagine: ricomincia sotto */
 .foglio h2, .foglio h3{ clear: both; }
@@ -273,7 +279,8 @@ hr{
   .lato{ float: none; width: calc(100% + var(--margine) * 2);
          margin: 0 calc(var(--margine) * -1) var(--riga); }
   /* la didascalia rientra a filo del testo, non del bordo al vivo */
-  .lato figcaption{ padding: 0 var(--margine); }
+  .lato figcaption,
+  .lato--sinistra figcaption{ padding: 0 var(--margine); }
 }
 
 /* ---------- separatore di schermata, esplicito ---------- */
