@@ -6,8 +6,9 @@ firma: "Il tuo nome. Progetto giochi da tavolo e GDR, e scrivo di quello che cap
 ---
 
 Questo e' il primo paragrafo, e diventa anche l'anteprima negli elenchi.
-Il corpo del testo e' monospaziato e largo esattamente ottanta colonne,
-come una scheda perforata IBM.
+Il testo e' giustificato e sillabato, e la riga tiene ottanta caratteri
+in media: il foglio resta grande, e' il margine bianco a crescere, come
+su una pagina battuta a macchina.
 
 ## Un sottotitolo
 
@@ -18,7 +19,7 @@ ne' al nero del testo ne' all'arancio dei link.
 
 ![](/img/esempio.jpg)
 
-Le immagini occupano ventiquattro righe, una schermata intera, e tutta la larghezza
+Le immagini occupano trentadue righe, una schermata intera, e tutta la larghezza
 del foglio bianco. Sono ritagliate, non schiacciate.
 
 Se vuoi un separatore dove decidi tu, invece che dove cade il conto:
@@ -52,7 +53,17 @@ filo di spazio illeggibile.
 
 {{< mezza src="/img/prova-b.jpg" >}}Mezza schermata: dodici righe esatte{{< /mezza >}}
 
-E questa e' la mezza schermata. Le immagini normali sono alte ventiquattro
-righe, cioe' una schermata intera; questa ne occupa dodici e taglia la
+E questa e' la mezza schermata. Le immagini normali sono alte trentadue
+righe, cioe' una schermata intera; questa ne occupa sedici e taglia la
 pagina a meta' invece di riempirla. Serve quando un'immagine deve dare il
 ritmo senza fermare la lettura.
+
+Il codice sta sulle ottanta colonne del carrello, non sul blocco
+battuto. Questo righello e' lungo esattamente ottanta caratteri e ci
+sta dentro intero, da bordo a bordo; quello sotto ne ha ottantuno e
+sborda, perche' un blocco di codice scorre invece di andare a capo.
+
+```
+....|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8
+....|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8X
+```

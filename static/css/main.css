@@ -1,7 +1,7 @@
 /* =========================================================
    Heliophobia Press
    Fondo nero, barra verde, foglio bianco.
-   Corpo a 80 colonne su griglia di 24 righe.
+   Corpo a 80 caratteri su griglia di 32 righe.
    ========================================================= */
 
 :root{
@@ -14,17 +14,38 @@
   --indaco:    #2B2A8C;   /* secondo inchiostro: il grassetto */
 
   /* --- la griglia ---
-     Il corpo e' monospaziato, quindi 80ch sono esattamente
-     80 caratteri. Il font si restringe con lo schermo in modo
-     che le 80 colonne ci stiano sempre.                    */
-  --corpo: clamp(11px, 1.45vw, 17px);
-  --riga: calc(var(--corpo) * 1.37);  /* altezza di UNA riga */
-  --schermata: 24;                    /* righe per schermata:
-                                         e' anche l'altezza di
-                                         ogni immagine          */
-  --colonne: 80ch;                    /* 80 caratteri esatti */
+     Archivo. Il corpo e' tarato perche' l'altezza della lettera x
+     resti quella di prima: 14,7 px di Archivo si leggono come i 17
+     di Anonymous Pro, perche' Archivo ha la x molto piu' grande.
 
-  --margine: calc(var(--riga) * 2);
+     Il carattere non e' piu' monospaziato, quindi ch non vale piu'
+     un carattere: un testo italiano in Archivo occupa in media
+     0,42 em per carattere, spazi compresi. 80 caratteri sono
+     80 x 0,42 = 33,6 volte il corpo.                            */
+  --corpo: clamp(12.5px, 1.95vw, 14.7px);
+  --riga: calc(var(--corpo) * 1.19);   /* 17,5 px a corpo pieno */
+  --schermata: 32;                     /* righe per schermata: con la
+                                          riga piu' bassa ne servono di
+                                          piu' per la stessa altezza  */
+  /* --- tre larghezze, come su una macchina da scrivere vera ---
+
+     --colonne  la carta: 80 colonne del monospaziato, che avanza di
+                0,6 em, quindi 80 x 0,6 = 48 volte il corpo. E' la
+                capacita' del carrello, e un blocco di codice ci sta
+                dentro esatto, da bordo a bordo: le 80 colonne restano
+                verificabili, non raccontate.
+     --testo    il blocco battuto: i fermi del margine stanno piu'
+                dentro. 80 caratteri in media di Archivo, che su testo
+                italiano avanza 0,42 em: 80 x 0,42 = 33,6.
+     --rientro  quanto i fermi stanno dentro rispetto al carrello.
+     --margine  dal bordo della carta all'inizio del carrello.
+     --bordo    dal blocco battuto al bordo della carta: e' la misura
+                con cui sborda tutto cio' che deve toccare la carta. */
+  --colonne: calc(var(--corpo) * 48);
+  --testo:   calc(var(--corpo) * 33.6);
+  --rientro: calc((var(--colonne) - var(--testo)) / 2);
+  --margine: clamp(var(--riga), 4.85vw, calc(var(--riga) * 4));
+  --bordo:   calc(var(--margine) + var(--rientro));
 }
 
 *{ box-sizing: border-box; }
@@ -39,7 +60,7 @@ body{
      fotografia di legno la giunta si vedrebbe a ogni ripetizione.     */
   background: var(--nero) url("../img/mogano.png") repeat;
   color: var(--inchiostro);
-  font-family: 'Anonymous Pro', ui-monospace, Menlo, monospace;
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: var(--corpo);
   line-height: var(--riga);
 }
@@ -78,11 +99,28 @@ body{
 /* ---------- foglio bianco ---------- */
 
 .foglio{
+  /* Giustificato, e quindi sillabato: senza sillabazione il giustificato
+     apre buchi fra le parole, e in italiano le parole sono lunghe.
+     La lingua la dichiara <html lang="it">, cosi' il browser spezza
+     secondo le regole italiane.                                      */
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  /* le ultime righe di un paragrafo non restano con una parola sola */
+  text-wrap: pretty;
   width: 100%;
   max-width: calc(var(--colonne) + var(--margine)*2);
   margin: var(--riga) auto 0;   /* stacco dalla barra verde */
   background: var(--foglio);
-  padding: var(--margine);
+  /* verticale sulla griglia, orizzontale libero: solo i margini
+     verticali devono cadere su multipli di riga */
+  padding: calc(var(--riga) * 2) var(--bordo);
+}
+
+.foglio h1, .foglio h2, .foglio h3,
+.foglio figcaption, .foglio .firma{
+  text-align: left; hyphens: none;   /* su poche parole il giustificato
+                                        non ha niente da distribuire */
 }
 
 /* ---------- ogni blocco e' multiplo di riga ---------- */
@@ -130,9 +168,9 @@ hr{
 
 .foglio img{
   display: block;
-  width: calc(100% + var(--margine) * 2);
-  margin-left: calc(var(--margine) * -1);
-  margin-right: calc(var(--margine) * -1);
+  width: calc(100% + var(--bordo) * 2);
+  margin-left: calc(var(--bordo) * -1);
+  margin-right: calc(var(--bordo) * -1);
   margin-bottom: var(--riga);
   height: calc(var(--riga) * var(--schermata));
   object-fit: cover;
@@ -147,11 +185,11 @@ hr{
 .lato{
   float: right; clear: right;
   width: 50%;
-  margin: 0 calc(var(--margine) * -1) var(--riga) var(--margine);
+  margin: 0 calc(var(--bordo) * -1) var(--riga) var(--margine);
 }
 .lato--sinistra{
   float: left; clear: left;
-  margin: 0 var(--margine) var(--riga) calc(var(--margine) * -1);
+  margin: 0 var(--margine) var(--riga) calc(var(--bordo) * -1);
 }
 .lato--terzo{ width: 36%; }
 
@@ -165,9 +203,9 @@ hr{
    lunghezza fissa farebbe sparire parole.                            */
 .lato figcaption{
   color: #6B6B5E; font-size: 0.75em; letter-spacing: 0.08em;
-  padding-right: var(--margine);
+  padding-right: var(--bordo);
 }
-.lato--sinistra figcaption{ padding-right: 0; padding-left: var(--margine); }
+.lato--sinistra figcaption{ padding-right: 0; padding-left: var(--bordo); }
 
 /* un titolo non si affianca mai a un'immagine: ricomincia sotto */
 .foglio h2, .foglio h3{ clear: both; }
@@ -187,11 +225,11 @@ hr{
 
 @media (max-width: 760px){
   /* niente testo in un filo di spazio: a schermo stretto tornano piene */
-  .lato{ float: none; width: calc(100% + var(--margine) * 2);
-         margin: 0 calc(var(--margine) * -1) var(--riga); }
+  .lato{ float: none; width: calc(100% + var(--bordo) * 2);
+         margin: 0 calc(var(--bordo) * -1) var(--riga); }
   /* la didascalia rientra a filo del testo, non del bordo al vivo */
   .lato figcaption,
-  .lato--sinistra figcaption{ padding: 0 var(--margine); }
+  .lato--sinistra figcaption{ padding: 0 var(--bordo); }
 }
 
 /* ---------- separatore di schermata, esplicito ---------- */
@@ -212,7 +250,21 @@ hr{
 
 /* ---------- codice ---------- */
 
-pre{ overflow-x: auto; padding: var(--riga); background: var(--nero); color: var(--verde); margin: 0 0 var(--riga); }
+/* Il codice e' l'unico posto dove le 80 colonne si vedono per quello
+   che sono: il riquadro di testo e' largo esattamente --colonne, cioe'
+   80 avanzamenti del monospaziato. Ottanta caratteri ci stanno esatti,
+   l'ottantunesimo va a capo. Per questo box-sizing torna a content-box
+   qui: il padding deve stare fuori dalle 80 colonne, non dentro.     */
+pre{
+  box-sizing: content-box;
+  width: var(--colonne);
+  margin: 0 0 var(--riga) calc((var(--rientro) + var(--riga)) * -1);
+  padding: var(--riga);
+  overflow-x: auto;
+  background: var(--nero); color: var(--verde);
+  text-align: left; hyphens: none;
+}
+pre, code{ font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
 p code{ background: #EDEDE5; padding: 0 0.3ch; }
 
 /* ---------- elenco articoli ---------- */
@@ -286,6 +338,8 @@ p code{ background: #EDEDE5; padding: 0 0.3ch; }
 .piede a:hover{ color: var(--arancio); }
 
 @media (max-width: 760px){
-  :root{ --margine: var(--riga); }
+  /* niente fermi del margine: il foglio e' gia' stretto quanto lo
+     schermo, e rientrare ancora lascerebbe un filo di testo */
+  :root{ --margine: var(--riga); --rientro: 0px; }
   .barra ul{ gap: 1.4em; }
 }

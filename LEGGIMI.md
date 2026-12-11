@@ -62,14 +62,13 @@ sbordando oltre i margini del testo.
 
 ## Nota sul font
 
-La scritta PRESS nel marchio usa Lacquer, caricato da Google Fonts nel
-`<head>`. Se un giorno vuoi che il sito non dipenda da servizi esterni,
-va scaricato il file del font e servito da `static/`, oppure la scritta
-va convertita in tracciati dentro l'SVG.
+Il sito usa Archivo. Com'e' stato scelto, come sono tarati corpo,
+interlinea e misura, e perche' le 80 colonne non ci sono piu':
+vedi **Carattere, misura e interlinea** piu sotto.
 
-## La griglia a 80 colonne e 24 righe
+## La griglia
 
-Il corpo del testo e' monospaziato (Anonymous Pro) e largo ottanta
+Il corpo del testo (Archivo) tiene in media ottanta
 caratteri esatti. Il font si rimpicciolisce con lo schermo in modo che
 le ottanta colonne ci stiano sempre, fino a un minimo leggibile.
 
@@ -79,7 +78,7 @@ regola** o il ritmo verticale va fuori fase.
 
 ### Immagini
 
-Occupano sempre ventiquattro righe, cioe' una schermata intera, e tutta
+Occupano sempre trentadue righe, cioe' una schermata intera, e tutta
 la larghezza del foglio bianco. Sono ritagliate al centro, non scalate:
 il formato dell'originale non conta, l'ingombro sulla pagina e' sempre
 lo stesso.
@@ -104,7 +103,7 @@ In cima a `main.css`:
 
     --corpo      dimensione del testo (si adatta allo schermo)
     --riga       altezza di una riga: tutto il ritmo dipende da questa
-    --schermata  righe per schermata (24): e' anche l'altezza delle immagini
+    --schermata  righe per schermata (32): e' anche l'altezza delle immagini
     --colonne    larghezza del testo (80ch = 80 caratteri)
 
 ## I tre inchiostri del foglio
@@ -190,21 +189,87 @@ foglio arriva ai bordi e non si vede quasi niente.
 Prima c'era una grana neutra, `grana-piu.png`. Il file e' rimasto nel
 repo ma non lo usa piu' nessuno.
 
-## Interlinea
+## Carattere, misura e interlinea
 
-`--riga` e' `--corpo * 1.37`. Era 1.45.
+Archivo, da Google Fonts. Prima era Anonymous Pro, monospaziato.
 
-Il corpo non e' fisso, e' `clamp(11px, 1.45vw, 17px)`: si restringe con lo
-schermo perche' le 80 colonne ci stiano sempre. Per questo l'interlinea e'
-un rapporto e non una misura in punti: togliere un punto fisso
-significherebbe togliere il 5% sul desktop e il 9% su schermo stretto,
-cioe' proprio dove serve piu' aria.
+Il corpo e' `clamp(12.5px, 1.95vw, 14.7px)`. I 14,7 px non sono una
+riduzione: Archivo ha la x molto piu' grande, e 14,7 px di Archivo si
+leggono come i 17 di Anonymous Pro. A parita' di altezza della x il
+confronto e' onesto; il corpo nominale, da un carattere all'altro, non
+vuol dire niente.
 
-Sotto 1.37, su righe da 80 caratteri, l'occhio comincia a sbagliare rigo
-quando torna a sinistra. Se un giorno vorrai davvero l'effetto colonna di
-giornale, la leva non e' l'interlinea ma la larghezza: a 62 caratteri
-un'interlinea stretta funziona. Costa pero' le 80 colonne, che sono il
-motivo per cui il sito e' questo sito.
+`--riga` e' `--corpo * 1.19`, cioe' 17,5 px a corpo pieno. Era 23,3.
+Regge perche' Archivo ha le code corte: ascendente della d piu'
+discendente della p fanno 1,72 volte l'altezza della x, cioe' 13,3 px,
+che dentro 17,5 ci stanno con margine. Era la misura decisiva: fra
+quaranta caratteri provati, Archivo ha le code piu' corte dopo un solo
+monospaziato.
+
+### Le 80 colonne: tre larghezze, come sul carrello
+
+Su una macchina da scrivere il carrello tiene 80 colonne, ma i fermi del
+margine stanno piu' dentro, e il blocco battuto e' piu' stretto. Le 80
+colonne sono la capacita' della macchina, non la lunghezza della riga.
+Il sito fa lo stesso, con tre larghezze annidate:
+
+    --colonne   la carta, 80 colonne del monospaziato
+    --testo     il blocco battuto, 80 caratteri medi di Archivo
+    --rientro   quanto i fermi stanno dentro: (colonne - testo) / 2
+    --margine   dal bordo della carta all'inizio del carrello
+    --bordo     dal blocco battuto al bordo della carta
+
+A corpo pieno: carta 832 px, carrello 706, blocco battuto 494.
+
+`--colonne` e' `--corpo * 48` perche' il monospaziato avanza di 0,6 em:
+80 x 0,6 = 48. `--testo` e' `--corpo * 33.6` perche' un testo italiano in
+Archivo avanza in media 0,42 em: 80 x 0,42 = 33,6.
+
+**Le 80 colonne restano verificabili.** Un blocco di codice e' largo
+esattamente `--colonne`: ottanta caratteri ci stanno da bordo a bordo,
+l'ottantunesimo sborda. C'e' un righello nell'articolo di esempio.
+Per questo `pre` torna a `box-sizing: content-box`: il padding deve
+stare fuori dalle ottanta colonne, non mangiarsele.
+
+`--bordo` e' la misura con cui sborda tutto cio' che deve toccare la
+carta: immagini a schermata intera, immagini al vivo, didascalie. Dove
+nel CSS vedi `--bordo` e non `--margine`, e' per quello.
+
+Su schermo stretto `--rientro` va a zero: il foglio e' gia' stretto
+quanto lo schermo, e rientrare ancora lascerebbe un filo di testo.
+
+
+### Perche' il blocco e' piu' stretto della carta
+
+Un testo italiano in Archivo occupa il 23% in meno di Anonymous Pro a
+parita' di leggibilita'. Alla larghezza di prima la riga avrebbe tenuto
+centoventi caratteri, troppi per una lettura lunga.
+
+Invece di stringere la carta ho stretto il blocco battuto e lasciato
+crescere il bianco intorno. Il foglio resta sugli 832 px come prima,
+quindi la testata e la macchina da scrivere in fondo, che sono tarate
+sulla larghezza del foglio, non si sono mosse di un pixel.
+
+Ne' `--margine` ne' `--rientro` sono multipli di riga, ed e' voluto:
+solo i margini **verticali** devono cadere sulla griglia. Il padding del
+foglio e' `calc(var(--riga) * 2) var(--bordo)` — verticale sulla
+griglia, orizzontale libero.
+
+### Giustificato
+
+`text-align: justify` con `hyphens: auto`. **Le due cose vanno insieme**:
+senza sillabazione il giustificato apre buchi fra le parole, e in
+italiano le parole sono lunghe. La lingua la dichiara `<html lang="it">`,
+cosi' il browser spezza secondo le regole italiane.
+
+Titoli, didascalie e firma restano allineati a sinistra: su poche parole
+il giustificato non ha niente da distribuire e si limita a sgangherare.
+
+### Righe per schermata
+
+`--schermata` e' passato da 24 a 32. Con la riga piu' bassa servono piu'
+righe per fare la stessa altezza: 32 x 17,5 = 560 px, come prima erano
+24 x 23,3 = 559.
 
 ## Immagini
 
