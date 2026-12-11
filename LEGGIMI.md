@@ -302,8 +302,8 @@ Una foto a tutta larghezza in cima all'articolo, su cui il foglio sale
 scorrendo. Si accende da sola: basta metterla nel front matter.
 
 ```yaml
-copertina: "/img/doom-copertina.jpg"
-copertina_alt: "Una pianta di livello in stile automap"
+copertina: "/img/bg00-copertina.jpg"
+copertina_alt: "Descrizione per chi non vede l'immagine"
 ```
 
 Senza `copertina` non cambia niente e il foglio parte come ha sempre
