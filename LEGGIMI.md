@@ -390,6 +390,31 @@ Il partial prende un dict: `pagine` e `tipo` (quest'ultimo mostra anche
 la sezione accanto alla data, come serve in home dove si mescolano
 editoriali e giochi).
 
+### Attenzione alla specificita'
+
+Dentro `.foglio` ci sono due regole generali che hanno morso l'elenco,
+ed e' lo stesso errore due volte: una regola nuova scritta con poca
+specificita' perde contro una vecchia piu' specifica.
+
+`.foglio img` da' a **ogni** immagine del foglio due margini negativi,
+perche' le foto degli articoli sbordino fino al bordo. L'anteprima non
+deve sbordare: senza `margin: 0` esplicito succedevano tre cose tutte
+insieme, e sembravano tre difetti diversi.
+
+- la foto scivolava a sinistra fuori dal suo link, e lo sfondo verde
+  del `:hover` non le stava piu' sotto;
+- il margine destro negativo tirava il testo **sotto** la foto quando
+  la foto stava a destra;
+- il margine sotto sballava l'altezza della voce.
+
+`.foglio ul, .foglio ol` hanno `padding-left: 2ch` per gli elenchi
+puntati dentro al testo. Quella regola vale `(0,1,1)`, mentre
+`.elenco` da sola vale `(0,1,0)`: vinceva lei, e l'elenco partiva 17 px
+dentro. Risolto scrivendo `.foglio .elenco`, che vale `(0,2,0)`.
+
+La morale: quando aggiungi un componente dentro `.foglio`, guarda
+prima cosa dicono gia' `.foglio img`, `.foglio ul` e `.foglio a`.
+
 ### Il riassunto e' tagliato
 
 `{{ .Summary | plainify | truncate 230 }}`. Il riassunto automatico di

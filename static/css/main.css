@@ -290,7 +290,7 @@ hr{
   .lato--sinistra figcaption{ padding: 0 var(--margine); }
   /* su schermo stretto l'anteprima scende a 6 righe: a 8 si mangiava
      meta' della riga e al testo non restava niente */
-  .elenco{ --anteprima: calc(var(--riga) * 6); }
+  .elenco{ --anteprima: calc(var(--riga) * 8); }
 }
 
 /* ---------- separatore di schermata, esplicito ---------- */
@@ -330,7 +330,12 @@ p code{ background: #EDEDE5; padding: 0 0.3ch; }
 /* L'anteprima e' quadrata e alta 8 righe, quindi cade sulla griglia
    come tutto il resto. La foto e' la copertina dell'articolo, ritagliata
    al centro: da un'immagine 4:1 resta la fascia centrale.             */
-.elenco{ --anteprima: calc(var(--riga) * 8); list-style: none; margin: 0; padding: 0; }
+/* .foglio .elenco e non .elenco: .foglio ul ha padding-left 2ch per
+   gli elenchi puntati nel testo, ed e' piu' specifica di .elenco da
+   sola. Con la regola debole l'elenco partiva 17 px dentro, e la voce
+   con la foto a sinistra risultava spostata rispetto a quella con la
+   foto a destra.                                                     */
+.foglio .elenco{ --anteprima: calc(var(--riga) * 11); list-style: none; margin: 0; padding: 0; }
 .elenco li{
   display: flex; gap: var(--margine); align-items: flex-start;
   margin: 0 0 var(--riga); padding: 0 0 var(--riga);
@@ -342,6 +347,14 @@ p code{ background: #EDEDE5; padding: 0 0.3ch; }
 .elenco .anteprima img{
   display: block; width: var(--anteprima); height: var(--anteprima);
   object-fit: cover;
+  /* OBBLIGATORIO: .foglio img da' a ogni immagine del foglio due
+     margini negativi per farla sbordare. Qui non va sbordato niente, e
+     senza questo azzeramento succedono tre cose tutte insieme: la foto
+     scivola a sinistra fuori dal suo link (e lo sfondo verde del
+     :hover non le sta piu' sotto), il margine destro negativo tira il
+     testo sotto la foto quando sta a destra, e il margine sotto
+     sballa l'altezza della voce.                                     */
+  margin: 0;
 }
 /* min-width:0 se no il testo giustificato non si lascia stringere e
    sfonda la riga invece di andare a capo                              */
