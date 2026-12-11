@@ -288,6 +288,9 @@ hr{
   /* la didascalia rientra a filo del testo, non del bordo al vivo */
   .lato figcaption,
   .lato--sinistra figcaption{ padding: 0 var(--margine); }
+  /* su schermo stretto l'anteprima scende a 6 righe: a 8 si mangiava
+     meta' della riga e al testo non restava niente */
+  .elenco{ --anteprima: calc(var(--riga) * 6); }
 }
 
 /* ---------- separatore di schermata, esplicito ---------- */
@@ -324,9 +327,25 @@ p code{ background: #EDEDE5; padding: 0 0.3ch; }
 
 /* ---------- elenco articoli ---------- */
 
-.elenco{ list-style: none; margin: 0; padding: 0; }
-.elenco li{ margin: 0 0 var(--riga); padding: 0 0 var(--riga); border-bottom: 1px solid #DEDED4; max-width: var(--colonne); }
+/* L'anteprima e' quadrata e alta 8 righe, quindi cade sulla griglia
+   come tutto il resto. La foto e' la copertina dell'articolo, ritagliata
+   al centro: da un'immagine 4:1 resta la fascia centrale.             */
+.elenco{ --anteprima: calc(var(--riga) * 8); list-style: none; margin: 0; padding: 0; }
+.elenco li{
+  display: flex; gap: var(--margine); align-items: flex-start;
+  margin: 0 0 var(--riga); padding: 0 0 var(--riga);
+  border-bottom: 1px solid #DEDED4; max-width: var(--colonne);
+}
+.elenco li.alterna{ flex-direction: row-reverse; }   /* foto a destra */
 .elenco li:last-child{ border-bottom: 0; }
+.elenco .anteprima{ flex: 0 0 var(--anteprima); display: block; }
+.elenco .anteprima img{
+  display: block; width: var(--anteprima); height: var(--anteprima);
+  object-fit: cover;
+}
+/* min-width:0 se no il testo giustificato non si lascia stringere e
+   sfonda la riga invece di andare a capo                              */
+.elenco .voce{ flex: 1 1 auto; min-width: 0; }
 .elenco h2{ margin: 0; font-size: 1.05em; text-transform: none; letter-spacing: 0; }
 .elenco h2 a{ text-decoration: none; }
 .elenco .meta{ margin: 0; }

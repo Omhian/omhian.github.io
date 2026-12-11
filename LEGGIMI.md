@@ -360,6 +360,43 @@ Occhio a non mettere un'immagine a schermata intera subito dopo il
 titolo se l'articolo ha gia' la copertina: diventano due fasce scure
 separate da una striscia sottile di bianco, e il foglio sembra rotto.
 
+## Anteprime negli elenchi
+
+Negli elenchi (home e pagine di sezione) ogni articolo che ha una
+copertina la mostra a lato, ritagliata a quadrato, alternando sinistra
+e destra.
+
+Non c'e' niente da scrivere nell'articolo: basta che abbia
+`copertina:` nel front matter, la stessa che fa da fascia in cima al
+pezzo. Il ritaglio lo fa il CSS con `object-fit: cover`, quindi da
+un'immagine 4:1 resta la fascia centrale.
+
+L'anteprima e' alta 8 righe (6 su schermo stretto), quindi cade sulla
+griglia come tutto il resto, ed essendo piu' alta del testo e' lei a
+dare l'altezza della voce: le voci vengono tutte uguali.
+
+### L'alternanza conta solo gli articoli con la foto
+
+Il contatore va avanti **solo** sugli articoli che una copertina ce
+l'hanno. Contando tutti, un articolo senza foto in mezzo spezzerebbe
+l'alternanza e due di fila finirebbero dalla stessa parte. Per questo
+non e' un `nth-child(even)` del CSS ma un conto nel template.
+
+### Un partial solo
+
+`layouts/_partials/elenco.html`. Prima lo stesso markup era copiato in
+`home.html` e in `section.html`, e una modifica andava fatta due volte.
+Il partial prende un dict: `pagine` e `tipo` (quest'ultimo mostra anche
+la sezione accanto alla data, come serve in home dove si mescolano
+editoriali e giochi).
+
+### Il riassunto e' tagliato
+
+`{{ .Summary | plainify | truncate 230 }}`. Il riassunto automatico di
+Hugo si porta dentro blocchi interi, titoli di paragrafo compresi:
+nell'elenco veniva alto il doppio della foto e la voce si sbilanciava.
+`plainify` toglie i tag, `truncate` taglia a parola intera.
+
 ## La macchina da scrivere in fondo
 
 `static/img/macchina.png`, 133 KB. Il foglio bianco del sito e' la carta

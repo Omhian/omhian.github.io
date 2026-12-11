@@ -1,0 +1,44 @@
+{{/*  Elenco degli articoli, con l'anteprima quadrata a lato.
+
+      Prende un dict:
+        pagine  le pagine da elencare
+        tipo    true per mostrare anche la sezione nella riga della data
+                (serve in home, dove si mescolano editoriali e giochi)
+
+      L'anteprima e' la stessa immagine della copertina dell'articolo,
+      ritagliata a quadrato dal CSS. Si alterna destra e sinistra, ma il
+      conto va avanti SOLO sugli articoli che una copertina ce l'hanno:
+      contando tutti, un articolo senza foto in mezzo spezzerebbe
+      l'alternanza e due di fila finirebbero dalla stessa parte.      */}}
+
+{{- $pagine := .pagine -}}
+{{- $tipo := .tipo | default false -}}
+
+<ul class="elenco">
+  {{- $n := 0 -}}
+  {{- range $pagine -}}
+    {{- $p := . -}}
+    {{- $copertina := .Params.copertina -}}
+    {{- $destra := false -}}
+    {{- if $copertina -}}
+      {{- $n = add $n 1 -}}
+      {{- $destra = eq (mod $n 2) 0 -}}
+    {{- end }}
+  <li{{ if $destra }} class="alterna"{{ end }}>
+    {{- with $copertina }}
+    <a class="anteprima" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ . | relURL }}" alt="" loading="lazy">
+    </a>
+    {{- end }}
+    <div class="voce">
+      <h2><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+      <p class="meta">{{ $p.Date.Format "2 January 2006" }}{{ if $tipo }} &middot; {{ $p.Type }}{{ end }}</p>
+      {{/* plainify toglie i tag: il riassunto automatico di Hugo si porta
+           dentro blocchi interi, titoli di paragrafo compresi, e in un
+           elenco con le anteprime diventa subito piu' alto della foto.
+           truncate taglia a parola intera.                            */}}
+      <p>{{ $p.Summary | plainify | truncate 230 }}</p>
+    </div>
+  </li>
+  {{- end }}
+</ul>

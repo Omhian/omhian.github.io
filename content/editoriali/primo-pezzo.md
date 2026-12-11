@@ -1,6 +1,8 @@
 ---
 title: "Il titolo del primo pezzo"
 date: 2026-09-16
+copertina: "/img/doom-tc.jpg"
+copertina_alt: "Una scena western vista in soggettiva"
 autore: "Il tuo nome"
 firma: "Il tuo nome. Progetto giochi da tavolo e GDR, e scrivo di quello che capita mentre lo faccio."
 ---
