@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+<link rel="stylesheet" href="{{ "css/main.css" | relURL }}?v={{ partial "v.html" "css/main.css" }}">
 {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}">{{ end }}
 </head>
 <body>
@@ -52,7 +52,7 @@
 {{/* La macchina da cui esce il foglio. Il foglio bianco del sito e' la
      carta: finisce qui dentro, dove la carta dell'immagine lo continua. */}}
 <div class="macchina" aria-hidden="true">
-  <img src="{{ "img/macchina.png" | relURL }}" alt="" width="1942" height="809" loading="lazy">
+  <img src="{{ "img/macchina.png" | relURL }}?v={{ partial "v.html" "img/macchina.png" }}" alt="" width="1942" height="809" loading="lazy">
 </div>
 
 <footer class="piede">

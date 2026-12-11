@@ -1,0 +1,19 @@
+{{- /*  Numero di versione per un file statico.
+
+        Si usa cosi':   {{ partial "v.html" "css/main.css" }}
+        e si attacca all'indirizzo come ?v=...
+
+        Serve perche' il browser, se l'indirizzo non cambia, il file non
+        lo riscarica: Safari su iPhone in particolare tiene il foglio di
+        stile per giorni, e si finisce a guardare una pagina vecchia
+        credendo che una correzione non abbia funzionato.
+
+        Il numero e' le prime dieci cifre dell'MD5 del contenuto, quindi
+        cambia quando cambia il file e non quando si ricompila. Niente
+        riscaricamenti inutili.                                        */ -}}
+{{- $p := printf "static/%s" . -}}
+{{- if os.FileExists $p -}}
+{{- substr (crypto.MD5 (os.ReadFile $p)) 0 10 -}}
+{{- else -}}
+{{- warnf "v.html: non trovo %s" $p -}}
+{{- end -}}

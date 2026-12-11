@@ -360,6 +360,35 @@ Occhio a non mettere un'immagine a schermata intera subito dopo il
 titolo se l'articolo ha gia' la copertina: diventano due fasce scure
 separate da una striscia sottile di bianco, e il foglio sembra rotto.
 
+## Il numero di versione sui file (cache)
+
+Il foglio di stile e l'immagine della macchina sono collegati con un
+numero di versione attaccato all'indirizzo:
+
+```html
+<link rel="stylesheet" href="/css/main.css?v=e8d232ba28">
+```
+
+Il numero sono le prime dieci cifre dell'MD5 del contenuto, calcolate
+in compilazione dal partial `v.html`. Cambia quando cambia il file e
+non quando si ricompila, quindi non provoca riscaricamenti inutili.
+
+**Perche' serve.** Se l'indirizzo non cambia, il browser il file non lo
+riscarica. Safari su iPhone in particolare tiene il foglio di stile per
+giorni: si guarda una pagina vecchia convinti che una correzione non
+abbia funzionato, si "corregge" una seconda volta una cosa gia'
+corretta, e si perde un giro intero. E' successo davvero piu' di una
+volta prima che ci fosse questo.
+
+Per aggiungerlo a un altro file statico:
+
+```html
+<img src="{{ "img/roba.png" | relURL }}?v={{ partial "v.html" "img/roba.png" }}">
+```
+
+L'HTML invece non ha bisogno di niente: GitHub Pages lo serve con una
+scadenza breve.
+
 ## Anteprime negli elenchi
 
 Negli elenchi (home e pagine di sezione) ogni articolo che ha una
@@ -414,6 +443,18 @@ dentro. Risolto scrivendo `.foglio .elenco`, che vale `(0,2,0)`.
 
 La morale: quando aggiungi un componente dentro `.foglio`, guarda
 prima cosa dicono gia' `.foglio img`, `.foglio ul` e `.foglio a`.
+
+### Il blocco verde dietro la foto
+
+Nato per sbaglio: era lo sfondo `:hover` dei link, che su uno schermo
+touch resta attaccato dopo il tap e spuntava fuori storto, piu' grande
+della foto e sfalsato verso l'esterno. L'effetto pero' piaceva, quindi
+e' stato reso voluto con un `::before`: piccolo (mezza riga), sempre
+uguale, e non piu' legato al passaggio del dito.
+
+Lo sfalsamento va verso il **testo**, quindi si specchia quando la foto
+passa a destra. Mandandolo sempre nella stessa direzione, sulla voce
+con la foto a destra uscirebbe dalla colonna.
 
 ### Il riassunto e' tagliato
 

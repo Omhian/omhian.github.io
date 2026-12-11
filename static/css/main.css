@@ -343,7 +343,30 @@ p code{ background: #EDEDE5; padding: 0 0.3ch; }
 }
 .elenco li.alterna{ flex-direction: row-reverse; }   /* foto a destra */
 .elenco li:last-child{ border-bottom: 0; }
-.elenco .anteprima{ flex: 0 0 var(--anteprima); display: block; }
+/* Il blocco verde dietro la foto. Nasce per sbaglio: era lo sfondo
+   :hover dei link, che su uno schermo touch resta attaccato dopo il
+   tap e spuntava fuori storto. Visto che l'effetto piaceva, e' stato
+   reso voluto: piccolo e sempre uguale, non piu' legato al passaggio
+   del dito.
+
+   Lo sfalsamento va verso il TESTO, quindi si specchia quando la foto
+   passa a destra. Mandandolo sempre nella stessa direzione, sulla voce
+   con la foto a destra uscirebbe dalla colonna.                      */
+.elenco{ --sfalso: calc(var(--riga) / 2); }
+.elenco .anteprima{
+  flex: 0 0 var(--anteprima); display: block;
+  position: relative;
+}
+.elenco .anteprima::before{
+  content: ""; position: absolute;
+  top: var(--sfalso); left: var(--sfalso);
+  width: 100%; height: 100%;
+  background: var(--verde);
+}
+.elenco li.alterna .anteprima::before{ left: auto; right: var(--sfalso); }
+.elenco .anteprima img{ position: relative; }   /* sopra il blocco verde */
+/* niente evidenziatore sul tap: il blocco verde c'e' gia' sempre */
+.foglio .elenco .anteprima:hover{ background: none; }
 .elenco .anteprima img{
   display: block; width: var(--anteprima); height: var(--anteprima);
   object-fit: cover;
