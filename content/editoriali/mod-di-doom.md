@@ -2,6 +2,8 @@
 title: "Trent'anni di mod di Doom"
 date: 2026-12-11
 autore: "Michelangelo Orabona"
+copertina: "/img/doom-copertina.jpg"
+copertina_alt: "Una pianta di livello in stile automap"
 firma: "Michelangelo Orabona. Progetto giochi da tavolo e GDR, e scrivo di quello che capita mentre lo faccio."
 ---
 

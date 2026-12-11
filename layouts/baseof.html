@@ -35,7 +35,17 @@
   </ul>
 </nav>
 
-<main class="foglio">
+{{/* La copertina. Si accende da sola se la pagina ha "copertina" nel
+     front matter; senza, qui non esce niente e il foglio parte come ha
+     sempre fatto. Il come sta nel CSS, sezione "copertina". */}}
+{{ with .Params.copertina }}
+<div class="cima">
+  <img src="{{ . | relURL }}" width="2400" height="900"
+       {{ with $.Params.copertina_alt }}alt="{{ . }}"{{ else }}alt="" aria-hidden="true"{{ end }}>
+</div>
+{{ end }}
+
+<main class="foglio{{ with .Params.copertina }} foglio--cima{{ end }}">
   {{ block "corpo" . }}{{ end }}
 </main>
 

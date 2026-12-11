@@ -296,6 +296,56 @@ il testo accanto a un'immagine finirebbe in un filo di spazio illeggibile.
 I titoli `h2` e `h3` ricominciano sempre sotto un'immagine, non le si
 affiancano mai.
 
+## Copertina
+
+Una foto a tutta larghezza in cima all'articolo, su cui il foglio sale
+scorrendo. Si accende da sola: basta metterla nel front matter.
+
+```yaml
+copertina: "/img/doom-copertina.jpg"
+copertina_alt: "Una pianta di livello in stile automap"
+```
+
+Senza `copertina` non cambia niente e il foglio parte come ha sempre
+fatto. `copertina_alt` e' facoltativo: senza, l'immagine viene marcata
+come decorativa e i lettori di schermo la saltano.
+
+### Come funziona
+
+La foto sta ferma con `position: sticky`. Perche' sticky abbia una
+corsa serve che la cassa intorno (`.cima`) sia piu' alta della foto: la
+differenza e' esattamente per quanto la foto resta appesa in cima prima
+di andarsene. Tre manopole, in `:root`:
+
+| manopola      | cos'e'                                  | ora        |
+|---------------|-----------------------------------------|------------|
+| `--copertina` | altezza della foto                      | 26 righe   |
+| `--corsa`     | per quanto resta appesa scorrendo       | 14 righe   |
+| `--sotto`     | di quanto il foglio le sale sopra       | 3 righe    |
+
+Il foglio risale di `--corsa + --sotto`: deve recuperare tutta la
+corsa, che altrimenti si vedrebbe come una fascia di mogano vuoto.
+
+Su schermo stretto foto e corsa scendono a 17 e 7 righe: li' il foglio
+copre quasi tutta la finestra, la foto ai lati non si vedrebbe
+comunque, e tenerla alta sarebbe solo strada da scorrere prima di
+arrivare al pezzo.
+
+### Che foto ci vuole
+
+**Il foglio copre la fascia centrale, quindi di una copertina si vedono
+solo i due terzi esterni.** Quello che conta va ai lati; il centro si
+puo' spegnere, anzi conviene, perche' il bordo bianco del foglio
+stacchi. La copertina di prova e' costruita cosi' — vedi
+`copertina.py` — ed e' il motivo per cui ha una buca scura in mezzo.
+
+Formato: larga, circa 2400x900. Viene ritagliata al centro in altezza,
+non schiacciata.
+
+Occhio a non mettere un'immagine a schermata intera subito dopo il
+titolo se l'articolo ha gia' la copertina: diventano due fasce scure
+separate da una striscia sottile di bianco, e il foglio sembra rotto.
+
 ## La macchina da scrivere in fondo
 
 `static/img/macchina.png`, 133 KB. Il foglio bianco del sito e' la carta

@@ -6,9 +6,10 @@ firma: "Il tuo nome. Progetto giochi da tavolo e GDR, e scrivo di quello che cap
 ---
 
 Questo e' il primo paragrafo, e diventa anche l'anteprima negli elenchi.
-Il testo e' giustificato e sillabato, e la riga tiene ottanta caratteri
-in media: il foglio resta grande, e' il margine bianco a crescere, come
-su una pagina battuta a macchina.
+Il testo e' giustificato e sillabato, e la riga tiene novantacinque
+caratteri in media. Sono piu' dei settantacinque che di solito si
+consigliano, ed e' voluto: e' lo spazio che serve perche' un'immagine al
+vivo lasci accanto a se' una colonna ancora leggibile.
 
 ## Un sottotitolo
 
@@ -58,12 +59,10 @@ righe, cioe' una schermata intera; questa ne occupa dodici e taglia la
 pagina a meta' invece di riempirla. Serve quando un'immagine deve dare il
 ritmo senza fermare la lettura.
 
-Il codice sta sulle ottanta colonne del carrello, non sul blocco
-battuto. Questo righello e' lungo esattamente ottanta caratteri e ci
-sta dentro intero, da bordo a bordo; quello sotto ne ha ottantuno e
-sborda, perche' un blocco di codice scorre invece di andare a capo.
+Il codice esce dal blocco battuto e arriva ai bordi del foglio, come le
+immagini. Non va a capo: scorre, perche' spezzare una riga di codice la
+cambia di senso. Se e' piu' lunga del foglio si trascina di lato.
 
 ```
-....|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8
-....|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8X
+make PDK=sky130A DESIGN=contatore STEP=sintesi ARGS="--clock 100MHz --effort alta"
 ```

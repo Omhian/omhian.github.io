@@ -39,6 +39,11 @@
      giustificato comincia ad aprire buchi.                           */
   --colonne: calc(var(--corpo) * 40);
   --margine: calc(var(--riga) * 3);
+
+  /* copertina: vedi la sezione omonima piu' sotto */
+  --copertina: calc(var(--riga) * 26);
+  --corsa:     calc(var(--riga) * 14);
+  --sotto:     calc(var(--riga) * 3);
 }
 
 *{ box-sizing: border-box; }
@@ -108,6 +113,42 @@ body{
   /* verticale sulla griglia, orizzontale libero: solo i margini
      verticali devono cadere su multipli di riga */
   padding: calc(var(--riga) * 2) var(--margine);
+}
+
+/* ---------- copertina ---------- */
+
+/*
+   Tre momenti:
+   1. in cima la foto prende tutta la larghezza della finestra, e il
+      foglio parte gia' un po' sopra il suo bordo basso;
+   2. scorrendo, la foto resta appesa in cima e il foglio le sale
+      sopra: la si continua a vedere ai lati, fuori dal foglio;
+   3. poi se ne va per sempre, e in fondo resta la macchina.
+
+   La foto sta ferma con position:sticky. Perche' sticky abbia una
+   corsa serve che la cassa intorno sia piu' alta della foto: la
+   differenza, --corsa, e' esattamente quanto la foto resta appesa.
+   Finita quella, la cassa se la porta via e non torna piu'.
+
+   --sotto e' di quanto il foglio sale sopra il bordo basso della foto.
+   Il foglio risale di --corsa + --sotto perche' deve recuperare tutta
+   la corsa, che altrimenti si vedrebbe come mogano vuoto.
+*/
+.cima{
+  height: calc(var(--copertina) + var(--corsa));
+  margin-top: var(--riga);   /* lo stesso stacco dalla barra verde */
+}
+.cima img{
+  position: sticky; top: 0; z-index: 0;
+  display: block; width: 100%; height: var(--copertina);
+  object-fit: cover;
+}
+/* z-index: senza, il foglio e la foto sono entrambi posizionati e
+   vince l'ultimo in ordine di documento — che e' il foglio, ma per
+   caso. Meglio dirlo. */
+.foglio--cima{
+  position: relative; z-index: 1;
+  margin-top: calc((var(--corsa) + var(--sotto)) * -1);
 }
 
 .foglio h1, .foglio h2, .foglio h3,
@@ -334,5 +375,9 @@ p code{ background: #EDEDE5; padding: 0 0.3ch; }
   /* niente fermi del margine: il foglio e' gia' stretto quanto lo
      schermo, e rientrare ancora lascerebbe un filo di testo */
   :root{ --margine: var(--riga); }
+  /* su uno schermo stretto il foglio copre quasi tutto: la foto ai
+     lati non si vedrebbe comunque, e tenerla alta sarebbe solo
+     strada da scorrere prima di arrivare al pezzo */
+  :root{ --copertina: calc(var(--riga) * 17); --corsa: calc(var(--riga) * 7); }
   .barra ul{ gap: 1.4em; }
 }
