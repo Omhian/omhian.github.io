@@ -369,20 +369,48 @@ continua e si vede da dove esce.
 Perche' il bianco continui senza scalino servono tre numeri, tutti
 misurati sull'immagine e non scelti:
 
-    la carta dentro l'immagine e' larga il 61,9%
-      -> l'immagine va 1/0,619 = 1,6155 volte il foglio del sito.
+    la carta va da x 373,5 a 1578,5 su 1942: larga 1205
+      -> l'immagine va 1942/1205 = 1,61296 volte il foglio del sito.
          La macchina sporge dai due lati, come una macchina vera e' piu'
          larga del foglio che ci infili. Ai lati si taglia: la cornice
          ha overflow hidden, cosi' non fa scorrere la pagina.
 
-    la carta scende per l'8,2% dell'altezza
+    la carta piatta e' alta 68 px su 809: l'8,406%
       -> di tanto l'immagine risale sopra il foglio, cosi' i due bianchi
          si sovrappongono invece di accostarsi.
-         0,082 x 0,41658 x 1,6155 = 0,0552 della larghezza del foglio.
+         0,08406 x 0,41658 x 1,61296 = 0,056478 della larghezza del
+         foglio, piu' 1 px che copre il bordo di composizione lasciato
+         dal transform qui sotto.
 
-    la carta e' centrata allo 0,502 e non allo 0,500
-      -> transform: translateX(-0.232%). Senza, il bordo bianco fa un
-         gradino di tre pixel nel punto della giunzione.
+    il centro della carta sta a 976, quello dell'immagine a 971
+      -> 5 px a destra, cioe' lo 0,2575% della larghezza:
+         transform: translateX(-0.2575%).
+
+Prima questi numeri erano 1,6155, 0,0552 e 0,232%, ricavati da un
+"61,9%" e da un "8,2%" arrotondati a occhio. Bastavano a far vedere un
+paio di pixel di gradino ai bordi, che ingranditi si notavano.
+
+### I due bianchi
+
+La carta disegnata era `#FDFBF9` contro il `#FDFDFB` del foglio: due
+unita' su verde e blu. Ma il grosso della differenza non era quello:
+**l'immagine aveva alpha 253 e non 255**, quindi la carta si componeva
+sul mogano e perdeva altre due unita'. Ricolorata e resa opaca, il
+bianco misurato sopra e sotto la giunzione e' lo stesso identico
+`(253, 253, 251)`, a 1x e a 2x.
+
+### La carta sul rullo
+
+Prima la carta finiva di netto contro il nero: il foglio del sito
+sembrava tagliato, non infilato. Ora prosegue oltre i 68 px, resta in
+piena luce fino alla cresta del rullo (y 80) e poi cala in fretta fino
+a spegnersi esattamente nel grigio del corpo del rullo (`#2A2824`, y
+96). Cosi' il cilindro prosegue sotto la carta senza stacco e resta
+leggibile, con le manopole che sporgono ai lati.
+
+Lo script che fa tutto questo e' `carta-macchina.py` fra gli allegati:
+rifa' il lavoro partendo dall'immagine originale, quindi i numeri sono
+riproducibili e non c'e' niente ritoccato a mano.
 
 Non c'e' piu' una regola a parte per il telefono. Il conto e' lo stesso
 ovunque, perche' parte da `--foglio-largo`, che e' la larghezza **vera**

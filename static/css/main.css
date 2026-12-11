@@ -350,13 +350,16 @@ p code{ background: #EDEDE5; padding: 0 0.3ch; }
 /* ---------- la macchina da scrivere in fondo ----------
    Il foglio bianco del sito e' la carta infilata nel rullo. Perche' il
    bianco continui senza scalino, la carta disegnata dentro l'immagine
-   deve essere larga quanto il foglio: misurata, e' il 61,9% della
-   larghezza dell'immagine, quindi l'immagine va 1/0,619 = 1,6155 volte
-   il foglio. La macchina sporge dai due lati, come una macchina vera e'
+   deve essere larga quanto il foglio: misurata sul file, va da 373,5 a
+   1578,5 su 1942, cioe' 1205 px, quindi l'immagine va 1942/1205 =
+   1,61296 volte il foglio. (Prima qui c'era 1,6155, preso da un 61,9%
+   arrotondato: faceva un paio di pixel di gradino ai bordi.) La macchina sporge dai due lati, come una macchina vera e'
    piu' larga del foglio che ci infili.
-   La carta scende per l'8,2% dell'altezza: di tanto l'immagine risale
-   sopra il foglio, cosi' i due bianchi si sovrappongono invece di
-   accostarsi.  0,082 x 0,41658 x 1,6155 = 0,0552                      */
+   La carta piatta e' alta 68 px su 809, l'8,41%: di tanto l'immagine
+   risale sopra il foglio, cosi' i due bianchi si sovrappongono invece
+   di accostarsi.  0,08406 x 0,41658 x 1,61296 = 0,056478
+   Sotto quei 68 px la carta prosegue avvolgendosi sul rullo, quindi il
+   bordo basso del foglio cade esattamente dove comincia la curva.     */
 
 .macchina{
   /* La larghezza VERA del foglio, non quella massima: su schermo
@@ -370,15 +373,18 @@ p code{ background: #EDEDE5; padding: 0 0.3ch; }
   overflow: hidden;                 /* la macchina puo' essere piu' larga
                                        della finestra: si taglia ai lati,
                                        non fa scorrere la pagina         */
-  margin-top: calc(var(--foglio-largo) * -0.0552);
+  /* il -1px copre la riga di bordo che il transform qui sotto lascia
+     sul filo del foglio: senza, resta un filo chiaro largo un pixel */
+  margin-top: calc(var(--foglio-largo) * -0.056478 - 1px);
 }
 .macchina img{
   display: block; height: auto; max-width: none;
   width: calc(var(--foglio-largo) * 1.6155);
-  /* la carta disegnata non e' centrata esatta nell'immagine: sta allo
-     0,232% a destra. Senza questo, il bordo bianco fa un gradino di tre
-     pixel dove il foglio del sito passa alla carta dell'immagine. */
-  transform: translateX(-0.232%);
+  /* la carta disegnata non e' centrata esatta nell'immagine: il suo
+     centro sta a 976 contro i 971 dell'immagine, cioe' 5 px a destra,
+     lo 0,2575% della larghezza. Senza questo il bordo bianco fa un
+     gradino dove il foglio del sito passa alla carta dell'immagine. */
+  transform: translateX(-0.2575%);
 }
 
 
