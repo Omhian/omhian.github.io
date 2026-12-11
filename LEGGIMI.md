@@ -315,22 +315,35 @@ come decorativa e i lettori di schermo la saltano.
 La foto sta ferma con `position: sticky`. Perche' sticky abbia una
 corsa serve che la cassa intorno (`.cima`) sia piu' alta della foto: la
 differenza e' esattamente per quanto la foto resta appesa in cima prima
-di andarsene. Tre manopole, in `:root`:
+di andarsene.
 
-| manopola      | cos'e'                                  | ora        |
-|---------------|-----------------------------------------|------------|
-| `--copertina` | altezza della foto                      | 26 righe   |
-| `--corsa`     | per quanto resta appesa scorrendo       | 14 righe   |
-| `--sotto`     | di quanto il foglio le sale sopra       | 3 righe    |
+**L'altezza della copertina non e' un numero fisso.** Segue dalla
+larghezza della finestra e dal rapporto dell'immagine, cosi' l'immagine
+si vede sempre intera e non viene mai ritagliata:
 
-Il foglio risale di `--corsa + --sotto`: deve recuperare tutta la
-corsa, che altrimenti si vedrebbe come una fascia di mogano vuoto.
+```css
+--copertina-rapporto: 4.05;                              /* il rapporto dell'immagine */
+--copertina: calc(100vw / var(--copertina-rapporto));    /* altezza che ne consegue */
+--sotto:     calc(var(--copertina) / 3);                 /* il foglio sale di un terzo */
+--corsa:     calc(var(--copertina) - var(--sotto));
+```
 
-Su schermo stretto foto, corsa e sovrapposizione scendono a 12, 7 e 4
-righe: li' il foglio
-copre quasi tutta la finestra, la foto ai lati non si vedrebbe
-comunque, e tenerla alta sarebbe solo strada da scorrere prima di
-arrivare al pezzo.
+Prima l'altezza era fissa a 18 righe. Su schermo stretto il riquadro
+diventava 390x178, cioe' 2,2:1 contro un'immagine 4:1, e `object-fit:
+cover` buttava via quasi meta' larghezza della foto. Ora il riquadro ha
+sempre lo stesso rapporto dell'immagine e non ritaglia niente.
+
+Misurato a 360, 390, 430, 768, 1280 e 1920 px: **0% ritagliato e 33% di
+sovrapposizione** a tutte le larghezze. A 1280 px la fascia viene 316
+px, come l'altezza fissa di prima.
+
+Il prezzo e' che su telefono la fascia e' bassa: a 390 px esce 96 px.
+E' l'aritmetica di "tutta un'immagine 4:1 larga quanto il foglio". Se
+serve piu' presenza sul telefono la strada e' una copertina meno larga,
+per esempio 2,5:1, e si cambia solo `--copertina-rapporto`.
+
+Non c'e' piu' nessuna regola a parte per il telefono: la formula e' una
+sola per tutte le larghezze.
 
 ### Che foto ci vuole
 
