@@ -19,7 +19,7 @@ ne' al nero del testo ne' all'arancio dei link.
 
 ![](/img/esempio.jpg)
 
-Le immagini occupano trentadue righe, una schermata intera, e tutta la larghezza
+Le immagini occupano venti righe, una schermata intera, e tutta la larghezza
 del foglio bianco. Sono ritagliate, non schiacciate.
 
 Se vuoi un separatore dove decidi tu, invece che dove cade il conto:
@@ -53,8 +53,8 @@ filo di spazio illeggibile.
 
 {{< mezza src="/img/prova-b.jpg" >}}Mezza schermata: dodici righe esatte{{< /mezza >}}
 
-E questa e' la mezza schermata. Le immagini normali sono alte trentadue
-righe, cioe' una schermata intera; questa ne occupa sedici e taglia la
+E questa e' la mezza schermata. Le immagini normali sono alte venti
+righe, cioe' una schermata intera; questa ne occupa dodici e taglia la
 pagina a meta' invece di riempirla. Serve quando un'immagine deve dare il
 ritmo senza fermare la lettura.
 

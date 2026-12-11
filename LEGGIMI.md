@@ -206,54 +206,42 @@ che dentro 17,5 ci stanno con margine. Era la misura decisiva: fra
 quaranta caratteri provati, Archivo ha le code piu' corte dopo un solo
 monospaziato.
 
-### Le 80 colonne: tre larghezze, come sul carrello
+### La misura: una larghezza sola
 
-Su una macchina da scrivere il carrello tiene 80 colonne, ma i fermi del
-margine stanno piu' dentro, e il blocco battuto e' piu' stretto. Le 80
-colonne sono la capacita' della macchina, non la lunghezza della riga.
-Il sito fa lo stesso, con tre larghezze annidate:
+Il testo riempie il foglio, con un margine sobrio intorno.
+`--colonne` e' `--corpo * 40`, cioe' **circa 95 caratteri**: un testo
+italiano in Archivo avanza in media 0,42 em, e 40 / 0,42 = 95. Se cambi
+carattere quel 40 va rifatto, non e' un numero generico.
 
-    --colonne   la carta, 80 colonne del monospaziato
-    --testo     il blocco battuto, 80 caratteri medi di Archivo
-    --rientro   quanto i fermi stanno dentro: (colonne - testo) / 2
-    --margine   dal bordo della carta all'inizio del carrello
-    --bordo     dal blocco battuto al bordo della carta
+Le 80 colonne non ci sono piu' e non c'e' niente che le sostituisca: con
+un carattere proporzionale le lettere non hanno la stessa larghezza,
+quindi contarle non vuol dire niente. C'era un sistema a tre larghezze
+annidate che le teneva in vita; faceva piu' danni che altro, in
+particolare alle didascalie, ed e' stato tolto.
 
-A corpo pieno: carta 832 px, carrello 706, blocco battuto 494.
-
-`--colonne` e' `--corpo * 48` perche' il monospaziato avanza di 0,6 em:
-80 x 0,6 = 48. `--testo` e' `--corpo * 33.6` perche' un testo italiano in
-Archivo avanza in media 0,42 em: 80 x 0,42 = 33,6.
-
-**Le 80 colonne restano verificabili.** Un blocco di codice e' largo
-esattamente `--colonne`: ottanta caratteri ci stanno da bordo a bordo,
-l'ottantunesimo sborda. C'e' un righello nell'articolo di esempio.
-Per questo `pre` torna a `box-sizing: content-box`: il padding deve
-stare fuori dalle ottanta colonne, non mangiarsele.
-
-`--bordo` e' la misura con cui sborda tutto cio' che deve toccare la
-carta: immagini a schermata intera, immagini al vivo, didascalie. Dove
-nel CSS vedi `--bordo` e non `--margine`, e' per quello.
-
-Su schermo stretto `--rientro` va a zero: il foglio e' gia' stretto
-quanto lo schermo, e rientrare ancora lascerebbe un filo di testo.
+95 caratteri sono piu' della misura di lettura consigliata, che sta fra
+45 e 75. **E' il prezzo delle immagini al vivo**: un'immagine che occupa
+un terzo lascia al testo circa 58 caratteri, e sotto i 50 il giustificato
+comincia ad aprire buchi. Volendo una colonna piu' stretta, le immagini
+al vivo vanno tolte.
 
 
-### Perche' il blocco e' piu' stretto della carta
+### Perche' il foglio si e' stretto
 
 Un testo italiano in Archivo occupa il 23% in meno di Anonymous Pro a
 parita' di leggibilita'. Alla larghezza di prima la riga avrebbe tenuto
 centoventi caratteri, troppi per una lettura lunga.
 
-Invece di stringere la carta ho stretto il blocco battuto e lasciato
-crescere il bianco intorno. Il foglio resta sugli 832 px come prima,
-quindi la testata e la macchina da scrivere in fondo, che sono tarate
-sulla larghezza del foglio, non si sono mosse di un pixel.
+Il foglio e' passato da 832 a 692 px. E' una conseguenza, non una
+scelta: a 17,5 px di interlinea il corpo deve restare piccolo, e con un
+corpo piccolo una colonna larga terrebbe centoventi caratteri. Testata e
+macchina da scrivere seguono, perche' sono tarate sulla larghezza del
+foglio.
 
-Ne' `--margine` ne' `--rientro` sono multipli di riga, ed e' voluto:
-solo i margini **verticali** devono cadere sulla griglia. Il padding del
-foglio e' `calc(var(--riga) * 2) var(--bordo)` — verticale sulla
-griglia, orizzontale libero.
+`--margine` non e' un multiplo di riga, ed e' voluto: solo i margini
+**verticali** devono cadere sulla griglia. Il padding del foglio e'
+`calc(var(--riga) * 2) var(--margine)` — verticale sulla griglia,
+orizzontale libero.
 
 ### Giustificato
 
@@ -267,9 +255,13 @@ il giustificato non ha niente da distribuire e si limita a sgangherare.
 
 ### Righe per schermata
 
-`--schermata` e' passato da 24 a 32. Con la riga piu' bassa servono piu'
-righe per fare la stessa altezza: 32 x 17,5 = 560 px, come prima erano
-24 x 23,3 = 559.
+`--schermata` e' passato da 24 a **20**: 20 x 17,5 = 350 px. Non e' piu'
+una schermata intera, ed e' voluto. Con il foglio sceso a 692 px, 560 px
+di altezza facevano un'immagine quasi quadrata che si mangiava la
+pagina. A 350 px torna in proporzione, circa 1,7:1.
+
+Le immagini a schermata intera sono ritagliate al centro, non
+schiacciate: preparale panoramiche, circa 3:1.
 
 ## Immagini
 

@@ -24,28 +24,21 @@
      80 x 0,42 = 33,6 volte il corpo.                            */
   --corpo: clamp(12.5px, 1.95vw, 14.7px);
   --riga: calc(var(--corpo) * 1.19);   /* 17,5 px a corpo pieno */
-  --schermata: 32;                     /* righe per schermata: con la
-                                          riga piu' bassa ne servono di
-                                          piu' per la stessa altezza  */
-  /* --- tre larghezze, come su una macchina da scrivere vera ---
+  --schermata: 20;                     /* altezza delle immagini a
+                                          schermata intera, in righe:
+                                          20 x 17,5 = 350 px, circa 1,7:1
+                                          sulla larghezza del foglio   */
+  /* La misura: una sola larghezza. Il testo riempie il foglio, con un
+     margine sobrio intorno. --colonne e' --corpo * 40, cioe' circa 95
+     caratteri: un testo italiano in Archivo avanza in media 0,42 em,
+     quindi 40 / 0,42 = 95. Se cambi carattere quel 40 va rifatto.
 
-     --colonne  la carta: 80 colonne del monospaziato, che avanza di
-                0,6 em, quindi 80 x 0,6 = 48 volte il corpo. E' la
-                capacita' del carrello, e un blocco di codice ci sta
-                dentro esatto, da bordo a bordo: le 80 colonne restano
-                verificabili, non raccontate.
-     --testo    il blocco battuto: i fermi del margine stanno piu'
-                dentro. 80 caratteri in media di Archivo, che su testo
-                italiano avanza 0,42 em: 80 x 0,42 = 33,6.
-     --rientro  quanto i fermi stanno dentro rispetto al carrello.
-     --margine  dal bordo della carta all'inizio del carrello.
-     --bordo    dal blocco battuto al bordo della carta: e' la misura
-                con cui sborda tutto cio' che deve toccare la carta. */
-  --colonne: calc(var(--corpo) * 48);
-  --testo:   calc(var(--corpo) * 33.6);
-  --rientro: calc((var(--colonne) - var(--testo)) / 2);
-  --margine: clamp(var(--riga), 4.85vw, calc(var(--riga) * 4));
-  --bordo:   calc(var(--margine) + var(--rientro));
+     95 caratteri sono piu' della misura di lettura consigliata, che sta
+     fra 45 e 75. E' il prezzo delle immagini al vivo: un'immagine che
+     occupa un terzo lascia al testo circa 58 caratteri, e sotto i 50 il
+     giustificato comincia ad aprire buchi.                           */
+  --colonne: calc(var(--corpo) * 40);
+  --margine: calc(var(--riga) * 3);
 }
 
 *{ box-sizing: border-box; }
@@ -114,7 +107,7 @@ body{
   background: var(--foglio);
   /* verticale sulla griglia, orizzontale libero: solo i margini
      verticali devono cadere su multipli di riga */
-  padding: calc(var(--riga) * 2) var(--bordo);
+  padding: calc(var(--riga) * 2) var(--margine);
 }
 
 .foglio h1, .foglio h2, .foglio h3,
@@ -168,9 +161,9 @@ hr{
 
 .foglio img{
   display: block;
-  width: calc(100% + var(--bordo) * 2);
-  margin-left: calc(var(--bordo) * -1);
-  margin-right: calc(var(--bordo) * -1);
+  width: calc(100% + var(--margine) * 2);
+  margin-left: calc(var(--margine) * -1);
+  margin-right: calc(var(--margine) * -1);
   margin-bottom: var(--riga);
   height: calc(var(--riga) * var(--schermata));
   object-fit: cover;
@@ -184,14 +177,17 @@ hr{
 
 .lato{
   float: right; clear: right;
-  width: 50%;
-  margin: 0 calc(var(--bordo) * -1) var(--riga) var(--margine);
+  /* un terzo e non meta': a meta' il testo accanto scende sotto i
+     cinquanta caratteri e il giustificato comincia ad aprire buchi */
+  width: 38%;
+  margin: 0 calc(var(--margine) * -1) var(--riga) var(--margine);
 }
 .lato--sinistra{
   float: left; clear: left;
-  margin: 0 var(--margine) var(--riga) calc(var(--bordo) * -1);
+  margin: 0 var(--margine) var(--riga) calc(var(--margine) * -1);
 }
-.lato--terzo{ width: 36%; }
+.lato--terzo{ width: 30%; }
+.lato--meta{  width: 52%; }
 
 .foglio .lato img{
   display: block; width: 100%; max-width: none;
@@ -203,9 +199,9 @@ hr{
    lunghezza fissa farebbe sparire parole.                            */
 .lato figcaption{
   color: #6B6B5E; font-size: 0.75em; letter-spacing: 0.08em;
-  padding-right: var(--bordo);
+  padding-right: var(--margine);
 }
-.lato--sinistra figcaption{ padding-right: 0; padding-left: var(--bordo); }
+.lato--sinistra figcaption{ padding-right: 0; padding-left: var(--margine); }
 
 /* un titolo non si affianca mai a un'immagine: ricomincia sotto */
 .foglio h2, .foglio h3{ clear: both; }
@@ -225,11 +221,11 @@ hr{
 
 @media (max-width: 760px){
   /* niente testo in un filo di spazio: a schermo stretto tornano piene */
-  .lato{ float: none; width: calc(100% + var(--bordo) * 2);
-         margin: 0 calc(var(--bordo) * -1) var(--riga); }
+  .lato{ float: none; width: calc(100% + var(--margine) * 2);
+         margin: 0 calc(var(--margine) * -1) var(--riga); }
   /* la didascalia rientra a filo del testo, non del bordo al vivo */
   .lato figcaption,
-  .lato--sinistra figcaption{ padding: 0 var(--bordo); }
+  .lato--sinistra figcaption{ padding: 0 var(--margine); }
 }
 
 /* ---------- separatore di schermata, esplicito ---------- */
@@ -250,16 +246,13 @@ hr{
 
 /* ---------- codice ---------- */
 
-/* Il codice e' l'unico posto dove le 80 colonne si vedono per quello
-   che sono: il riquadro di testo e' largo esattamente --colonne, cioe'
-   80 avanzamenti del monospaziato. Ottanta caratteri ci stanno esatti,
-   l'ottantunesimo va a capo. Per questo box-sizing torna a content-box
-   qui: il padding deve stare fuori dalle 80 colonne, non dentro.     */
+/* Il codice sborda fino al bordo del foglio, come le immagini, e
+   scorre di lato invece di andare a capo: andare a capo spezzerebbe
+   l'allineamento, che e' l'unica ragione per cui sta in monospaziato. */
 pre{
-  box-sizing: content-box;
-  width: var(--colonne);
-  margin: 0 0 var(--riga) calc((var(--rientro) + var(--riga)) * -1);
-  padding: var(--riga);
+  width: calc(100% + var(--margine) * 2);
+  margin: 0 calc(var(--margine) * -1) var(--riga);
+  padding: var(--riga) var(--margine);
   overflow-x: auto;
   background: var(--nero); color: var(--verde);
   text-align: left; hyphens: none;
@@ -340,6 +333,6 @@ p code{ background: #EDEDE5; padding: 0 0.3ch; }
 @media (max-width: 760px){
   /* niente fermi del margine: il foglio e' gia' stretto quanto lo
      schermo, e rientrare ancora lascerebbe un filo di testo */
-  :root{ --margine: var(--riga); --rientro: 0px; }
+  :root{ --margine: var(--riga); }
   .barra ul{ gap: 1.4em; }
 }
