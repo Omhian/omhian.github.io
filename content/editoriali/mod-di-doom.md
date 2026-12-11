@@ -3,7 +3,7 @@ title: "Trent'anni di mod di Doom"
 date: 2026-12-11
 autore: "Michelangelo Orabona"
 copertina: "/img/doom-copertina.jpg"
-copertina_alt: "Una pianta di livello in stile automap"
+copertina_alt: "Una stanza vista in soggettiva, con un muro coperto di scritte"
 firma: "Michelangelo Orabona. Progetto giochi da tavolo e GDR, e scrivo di quello che capita mentre lo faccio."
 ---
 
@@ -13,8 +13,6 @@ Brendon Wyber pubblica un programma che permette di costruirci
 dentro livelli nuovi. Non era previsto che succedesse cosi' presto, e
 non era previsto che fosse un estraneo a farlo. Da li' in poi non si e'
 piu' fermato niente.
-
-![Mappa di un livello](/img/doom-mappa-1.jpg)
 
 ## Il formato che apre la porta
 
@@ -61,7 +59,7 @@ Livelli nuovi, mostri nuovi, armi nuove, suoni nuovi, l'ambientazione di
 un film al posto dell'inferno. Nel titolo c'e' la sigla *TC*, *total
 conversion*, e da li' in avanti quella parola significa questo per tutti.
 
-{{< mezza src="/img/doom-mappa-3.jpg" >}}Le conversioni totali rifanno tutto, tranne il motore{{< /mezza >}}
+{{< mezza src="/img/doom-tc.jpg" >}}Le conversioni totali rifanno tutto, tranne il motore{{< /mezza >}}
 
 ## Il 23 dicembre 1997
 
