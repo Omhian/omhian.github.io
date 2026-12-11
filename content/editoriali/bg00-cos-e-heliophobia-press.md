@@ -19,3 +19,5 @@ Ma a questo punto, sorge anche un'altra domanda: come mai paura del buio? in rea
 Con questo concludo questo primo articolo, che seppur breve e' pregno sicuramente di molti miei sentimenti che vorrei trasmettere qui sopra. Per adesso so di star parlando solo con me stesso, ma spero un giorno di poter scrivere consapevole che qualcun'altro possa leggere cio' che ho da dire e imbastire insieme un confronto che tanto amo fare.
 
 Stay tuned! 
+
+Ah e PS: l'header e' tratto dal film "Summer wars" di Mamoru Hosoda, nel frame viene rappresentato il mondo virtuale OZ, che e' la piu' bella e onesta rappresentazione di quello che e' internet ancora oggi. Che c'entra? beh prima di tutto anche l'animazione in generale e' una mia passione, poi l'idea e' che sto buttando me stesso e le mie idee dentro questo pazzo marasma che e' internet, quindi quale migliore rappresentazione di cio'? (e poi e' una bella immagine, lasciatemi fare su)
