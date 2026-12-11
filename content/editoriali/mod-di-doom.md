@@ -95,7 +95,7 @@ voleva essere un motore migliore: voleva essere lo stesso motore senza i
 suoi inciampi. L'ultima versione, la 2.02, esce il 22 ottobre 1998, e il
 sorgente l'anno dopo.
 
-{{< lato src="/img/doom-mappa-4.jpg" lato="sinistra" largo="terzo" righe="12" >}}Ogni port ha allargato un limite diverso{{< /lato >}}
+{{< lato src="/img/doom-mappa-4.jpg" lato="sinistra" righe="12" >}}Ogni port ha allargato un limite diverso{{< /lato >}}
 
 Quella scelta pesa ancora adesso. Oggi "compatibile Boom" e' una
 categoria: descrive un livello che usa gli allargamenti di Boom e
