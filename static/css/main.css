@@ -198,6 +198,28 @@ body{
   color: #6B6B5E; margin: 0 0 var(--riga); max-width: var(--colonne);
 }
 
+/* la targhetta della serie, sopra il titolo */
+.serie{
+  display: inline-block; margin: 0 0 var(--riga);
+  background: var(--indaco); color: var(--foglio);
+  font-size: 0.72em; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 0.15em 0.6em;
+}
+
+/* l'invito al canale, in coda all'articolo */
+.coda{
+  margin: calc(var(--riga) * 2) 0 0;
+  padding: var(--riga) 0 0;
+  border-top: 3px solid var(--verde);
+  max-width: var(--colonne);
+  text-align: left;
+}
+.coda a{ color: var(--arancio); font-weight: 600; }
+.aereo{
+  width: 1em; height: 1em; vertical-align: -0.12em;
+  margin-right: 0.45em;
+}
+
 blockquote{ padding-left: 2ch; border-left: 3px solid var(--arancio); }
 
 hr{

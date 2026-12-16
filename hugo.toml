@@ -4,6 +4,8 @@ title = "Heliophobia Press"
 defaultContentLanguage = "it"
 
 [params]
+  # indirizzo del canale: finche' e' vuoto, l'invito in coda non compare
+  telegram = ""
   descrizione = "Giochi da tavolo, GDR ed editoriali."
 
 # La barra verde sotto il marchio.

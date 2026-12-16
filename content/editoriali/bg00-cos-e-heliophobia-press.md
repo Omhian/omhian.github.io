@@ -1,5 +1,7 @@
 ---
-title: "BG00 - Cos'e' heliophobia press?"
+title: "Cos'e' heliophobia press?"
+serie: "BG"
+numero: 0
 date: 2026-12-11
 autore: "Michelangelo Orabona"
 copertina: "/img/bg00-copertina.jpg"

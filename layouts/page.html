@@ -1,11 +1,20 @@
 {{ define "titolo" }}{{ $l := partial "linea.html" . }}{{ if in $l.nome .Title }}{{ $l.nome }}{{ else }}{{ .Title }} — {{ $l.nome }}{{ end }}{{ end }}
 {{ define "corpo" }}
 <article>
+  {{/* La serie e' un campo a se', non un pezzo di titolo: cosi' il
+       titolo resta pulito nella scheda del browser, nei risultati di
+       ricerca e nelle anteprime quando qualcuno condivide il link. */}}
+  {{ with .Params.serie }}
+  <p class="serie">{{ . }}{{/* isset e non with: with considera lo zero un valore falso,
+         e l'articolo numero 0 perderebbe la cifra */}}
+    {{ if isset $.Params "numero" }} &middot; {{ printf "%02d" $.Params.numero }}{{ end }}</p>
+  {{ end }}
+
   <h1>{{ .Title }}</h1>
   <p class="meta">
     {{ .Date.Format "2 January 2006" }}
     {{ with .Params.autore }} &middot; {{ . }}{{ end }}
-    {{ if gt .ReadingTime 0 }} &middot; {{ .ReadingTime }} min{{ end }}
+    {{ if gt .ReadingTime 0 }} &middot; {{ .ReadingTime }} min di lettura{{ end }}
   </p>
 
   {{ .Content }}
@@ -15,6 +24,19 @@
     {{ with .Site.Params.foto }}<img src="{{ . | relURL }}" alt="">{{ end }}
     <p>{{ .Params.firma }}</p>
   </div>
+  {{ end }}
+
+  {{/* L'invito sta in CODA e non in testa: un link prima del testo e'
+       una via d'uscita, e si offre al lettore di andarsene prima che
+       abbia letto. Qui arriva quando ha appena finito.
+       Compare solo se telegram e' valorizzato in hugo.toml.        */}}
+  {{ with .Site.Params.telegram }}
+  <p class="coda">
+    <a href="{{ . }}" rel="noopener">
+      <svg class="aereo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M2 21 L23 12 L2 3 L2 10 L17 12 L2 14 Z" fill="currentColor"/>
+      </svg>Fammi sapere la tua su Telegram!</a>
+  </p>
   {{ end }}
 </article>
 {{ end }}
