@@ -43,14 +43,20 @@
   {{/* L'invito sta in CODA e non in testa: un link prima del testo e'
        una via d'uscita, e si offre al lettore di andarsene prima che
        abbia letto. Qui arriva quando ha appena finito.
-       Compare solo se telegram e' valorizzato in hugo.toml.        */}}
+       Compare solo se telegram e' valorizzato in hugo.toml, e si puo'
+       togliere da una singola pagina con "coda: false" nel suo front
+       matter: su "Chi sono" l'invito a commentare non ha senso, non
+       c'e' niente su cui dire la propria.
+
+       ne .Params.coda false e non "if .Params.coda": il campo non
+       esiste quasi mai, e un campo mancante e' falso, quindi la coda
+       sparirebbe ovunque.                                           */}}
+  {{ if ne .Params.coda false }}
   {{ with .Site.Params.telegram }}
   <p class="coda">
-    <a href="{{ . }}" rel="noopener">
-      <svg class="aereo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M2 21 L23 12 L2 3 L2 10 L17 12 L2 14 Z" fill="currentColor"/>
-      </svg>Fammi sapere la tua su Telegram!</a>
+    <a href="{{ . }}" rel="noopener">{{ partial "aereo.html" . }}Fammi sapere la tua su Telegram!</a>
   </p>
+  {{ end }}
   {{ end }}
 </article>
 {{ end }}

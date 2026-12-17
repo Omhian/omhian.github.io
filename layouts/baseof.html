@@ -57,7 +57,10 @@
 
 <footer class="piede">
   <p>&copy; {{ now.Year }} Heliophobia &mdash; Tutti i diritti riservati.
-     &middot; <a href="{{ "/contatti/" | relURL }}">Contatti</a></p>
+     &middot; <a href="{{ "/contatti/" | relURL }}">Contatti</a>
+     {{- with .Site.Params.telegram }}
+     &middot; <a href="{{ . }}" rel="noopener">{{ partial "aereo.html" . }}Telegram</a>
+     {{- end }}</p>
 </footer>
 
 </body>
