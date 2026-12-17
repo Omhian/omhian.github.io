@@ -3,16 +3,30 @@
 <article>
   {{/* La serie e' un campo a se', non un pezzo di titolo: cosi' il
        titolo resta pulito nella scheda del browser, nei risultati di
-       ricerca e nelle anteprime quando qualcuno condivide il link. */}}
-  {{ with .Params.serie }}
-  <p class="serie">{{ . }}{{/* isset e non with: with considera lo zero un valore falso,
-         e l'articolo numero 0 perderebbe la cifra */}}
-    {{ if isset $.Params "numero" }} &middot; {{ printf "%02d" $.Params.numero }}{{ end }}</p>
-  {{ end }}
+       ricerca e nelle anteprime quando qualcuno condivide il link.
+       Sta sotto al titolo e non sopra: in testa alla pagina il lettore
+       deve incontrare per primo l'articolo, non la casella in cui lo
+       abbiamo messo. */}}
 
-  <h1>{{ .Title }}</h1>
+  <h1 class="titolo">{{ .Title }}</h1>
+
+  {{ with .Params.sottotitolo }}<p class="sottotitolo">{{ . }}</p>{{ end }}
+
   <p class="meta">
-    {{ .Date.Format "2 January 2006" }}
+    {{/* GetTerms e non un indirizzo costruito a mano: e' Hugo a sapere
+         dove vive la pagina della serie, e se un giorno cambiamo il
+         percorso il link segue da solo. */}}
+    {{ with .GetTerms "serie" }}{{ $t := index . 0 }}
+      <a class="serie" href="{{ $t.RelPermalink }}">{{ $.Params.serie }}{{/*
+         isset e non with: with considera lo zero un valore falso, e
+         l'articolo numero 0 perderebbe la cifra */}}
+        {{- if isset $.Params "numero" }} &middot; {{ printf "%02d" $.Params.numero }}{{ end }}</a>
+      &middot;
+    {{ end }}
+    {{/* time.Format e non .Date.Format: il secondo scrive i mesi in
+         inglese qualunque sia la lingua del sito, il primo segue
+         languageCode. */}}
+    {{ time.Format "2 January 2006" .Date }}
     {{ with .Params.autore }} &middot; {{ . }}{{ end }}
     {{ if gt .ReadingTime 0 }} &middot; {{ .ReadingTime }} min di lettura{{ end }}
   </p>

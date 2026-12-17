@@ -9,6 +9,14 @@
   --verde:     #CCFF00;
   --verde-cupo:#7A9B00;
   --arancio:   #FF4A1C;
+  /* L'arancio del marchio, ma per il TESTO sulla carta. Il brand puro
+     sul foglio fa 3,30:1 di contrasto, sotto la soglia di 4,5:1 sotto
+     cui il testo piccolo non si legge bene; questo fa 4,84:1 e a corpo
+     piccolo si distingue appena. Serve solo dove l'arancio e' testo da
+     leggere: per bordi, sottolineature e ombre resta var(--arancio),
+     che li' il contrasto non e' un problema, e sul fondo nero del sito
+     il brand puro va benissimo com'e'. */
+  --arancio-testo: #D13708;
   --foglio:    #FDFDFB;
   --inchiostro:#16160F;
   --indaco:    #2B2A8C;   /* secondo inchiostro: il grassetto */
@@ -198,13 +206,82 @@ body{
   color: #6B6B5E; margin: 0 0 var(--riga); max-width: var(--colonne);
 }
 
-/* la targhetta della serie, sopra il titolo */
-.serie{
-  display: inline-block; margin: 0 0 var(--riga);
-  background: var(--indaco); color: var(--foglio);
-  font-size: 0.72em; letter-spacing: 0.14em; text-transform: uppercase;
-  padding: 0.15em 0.6em;
+/* ---------- la testata dell'articolo ---------- */
+
+/* IL TITOLO.
+   La misura non e' scelta a occhio: viene da una regola, cioe' che un
+   titolo di due parole arrivi a meta' riga. Misurando i contorni veri
+   di Special Elite, due parole italiane medie occupano 6,39 em, e
+   meta' riga sono 6,39 em di titolo: quindi
+
+       titolo = larghezza della riga / (6,39 * 2) = larghezza / 12,78
+
+   La larghezza da dividere e' quella VERA, non var(--colonne): sotto i
+   680 px circa il foglio e' piu' stretto della colonna massima, e
+   dividendo per il massimo il titolo sborderebbe dal foglio. E' lo
+   stesso motivo per cui la macchina da scrivere usa min().
+
+   L'interlinea e' 7/3 di riga. ATTENZIONE, e' una scelta consapevole
+   con un prezzo: 7/3 vale per OGNI riga del titolo, quindi l'altezza
+   totale cade su un numero intero di righe di griglia solo quando le
+   righe del titolo sono un multiplo di tre.
+
+       1 riga  -> 2,33 righe   fuori di 1/3
+       2 righe -> 4,67 righe   fuori di 2/3
+       3 righe -> 7,00 righe   in griglia
+       4 righe -> 9,33 righe   fuori di 1/3
+
+   Negli altri casi tutto cio' che sta sotto scende di una frazione di
+   riga, in blocco. Dentro l'articolo non si disallinea niente, perche'
+   le distanze interne restano multipli di riga: cambia solo la quota a
+   cui parte il testo, da un articolo all'altro.
+
+   Non e' aggirabile: il CSS non sa quante righe occupa un titolo, e
+   quindi non puo' compensare il resto. Gli unici valori che tengono la
+   griglia con qualunque titolo sono i numeri interi di righe (2 o 3).
+   Se un giorno lo scarto da' fastidio, si cambia qui e basta.        */
+.foglio h1.titolo{
+  font-family: 'Special Elite', 'Courier New', monospace;
+  font-size: calc(min(var(--colonne), 100vw - var(--margine) * 2) / 12.78);
+  line-height: calc(var(--riga) * 7 / 3);
+  margin: 0 0 var(--riga);
+  max-width: var(--colonne);
+  font-weight: normal;
+  letter-spacing: 0;   /* azzera il -0.02em di .foglio h1: li' serve a
+                          stringere Archivo, qui chiuderebbe la macchina */
 }
+
+/* IL SOTTOTITOLO: stesso carattere, corpo e interlinea del testo, in
+   corsivo. Il grigio e' piu' chiaro dell'inchiostro ma tiene 8,8:1 di
+   contrasto sulla carta, cioe' il livello AAA anche a corpo piccolo. */
+.sottotitolo{
+  font-style: italic;
+  font-size: 1em;
+  line-height: var(--riga);
+  color: #4A4A3E;
+  margin: 0 0 var(--riga);
+  max-width: var(--colonne);
+}
+
+/* LA SIGLA DELLA SERIE, in testa alla riga dei dati.
+   display:inline e non inline-block: un inline-block con riempimento
+   verticale alza la riga che lo contiene, e la riga dati passerebbe da
+   una riga di griglia a una e mezza, sfasando tutto l'articolo sotto.
+   Un inline disegna ma non alza.
+
+   E' un link vero, alla pagina della collana: era l'unico modo di
+   usare l'arancio qui senza che la sigla sembrasse cliccabile per
+   sbaglio, visto che sul foglio l'arancio e' gia' il colore dei
+   link.                                                              */
+.meta .serie{
+  display: inline;
+  color: var(--arancio-testo);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin-right: 0.2em;
+  text-decoration: none;
+}
+.meta .serie:hover{ background: var(--verde); color: var(--inchiostro); }
 
 /* l'invito al canale, in coda all'articolo */
 .coda{
@@ -214,7 +291,7 @@ body{
   max-width: var(--colonne);
   text-align: left;
 }
-.coda a{ color: var(--arancio); font-weight: 600; }
+.coda a{ color: var(--arancio-testo); font-weight: 600; }
 .aereo{
   width: 1em; height: 1em; vertical-align: -0.12em;
   margin-right: 0.45em;

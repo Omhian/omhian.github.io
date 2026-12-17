@@ -1,0 +1,12 @@
+{{/*  La pagina di una serie: tutti gli articoli di una collana, in
+      ordine di numero e non di data. Una collana si legge dal primo
+      all'ultimo, non dall'ultimo al primo come un blog.
+
+      E' la pagina a cui porta la sigla in testa a ogni articolo.    */}}
+{{ define "titolo" }}Serie {{ .Title | upper }} — {{ (partial "linea.html" .).nome }}{{ end }}
+{{ define "corpo" }}
+<h1>Serie {{ .Title | upper }}</h1>
+{{ with .Content }}{{ . }}{{ end }}
+
+{{ partial "elenco.html" (dict "pagine" (.Pages.ByParam "numero")) }}
+{{ end }}

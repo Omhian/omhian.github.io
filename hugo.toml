@@ -32,6 +32,13 @@ defaultContentLanguage = "it"
   url = "/chi/"
   weight = 4
 
+# La serie e' una collana: "serie" nel front matter genera da sola la
+# pagina /serie/<sigla>/ con tutti i suoi articoli in ordine. E' il
+# motivo per cui la sigla in testa all'articolo puo' essere un link:
+# porta da qualche parte.
+[taxonomies]
+  serie = "serie"
+
 [markup.goldmark.renderer]
   unsafe = true   # permette HTML dentro i file markdown
 

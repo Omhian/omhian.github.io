@@ -1,0 +1,19 @@
+{{/*  L'elenco di tutte le serie. Non e' linkata da nessuna parte per
+      ora: esiste perche' Hugo la genera comunque, e perche' il giorno
+      che le collane saranno piu' d'una servira'.                    */}}
+{{ define "titolo" }}Le serie — {{ (partial "linea.html" .).nome }}{{ end }}
+{{ define "corpo" }}
+<h1>Le serie</h1>
+{{ with .Content }}{{ . }}{{ end }}
+
+<ul class="elenco">
+  {{ range .Pages }}
+  <li>
+    <div class="voce">
+      <h2><a href="{{ .RelPermalink }}">{{ .Title | upper }}</a></h2>
+      <p class="meta">{{ len .Pages }} articol{{ if eq (len .Pages) 1 }}o{{ else }}i{{ end }}</p>
+    </div>
+  </li>
+  {{ end }}
+</ul>
+{{ end }}

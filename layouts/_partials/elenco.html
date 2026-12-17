@@ -32,7 +32,7 @@
     {{- end }}
     <div class="voce">
       <h2><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
-      <p class="meta">{{ $p.Date.Format "2 January 2006" }}{{ if $tipo }} &middot; {{ $p.Type }}{{ end }}</p>
+      <p class="meta">{{ time.Format "2 January 2006" $p.Date }}{{ if $tipo }} &middot; {{ $p.Type }}{{ end }}</p>
       {{/* plainify toglie i tag: il riassunto automatico di Hugo si porta
            dentro blocchi interi, titoli di paragrafo compresi, e in un
            elenco con le anteprime diventa subito piu' alto della foto.
