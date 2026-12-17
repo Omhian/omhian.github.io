@@ -12,6 +12,17 @@
 
   {{ with .Params.sottotitolo }}<p class="sottotitolo">{{ . }}</p>{{ end }}
 
+  {{/* La riga dei dati solo dove c'e' davvero un articolo datato.
+       "Chi sono" e "Contatti" non hanno una data nel front matter, e
+       Hugo in quel caso non lascia il campo vuoto: ci mette la data
+       zero, cioe' il 1 gennaio dell'anno 1. Finche' questa condizione
+       non c'era, quelle due pagine dichiaravano al lettore di essere
+       state scritte nell'anno 1 e di richiedere un minuto di lettura.
+
+       Vale da sola anche per le pagine future dello stesso tipo: non
+       serve ricordarsi di togliere niente, basta non mettere la data
+       a cio' che non e' un articolo.                                */}}
+  {{ if not .Date.IsZero }}
   <p class="meta">
     {{/* GetTerms e non un indirizzo costruito a mano: e' Hugo a sapere
          dove vive la pagina della serie, e se un giorno cambiamo il
@@ -30,6 +41,7 @@
     {{ with .Params.autore }} &middot; {{ . }}{{ end }}
     {{ if gt .ReadingTime 0 }} &middot; {{ .ReadingTime }} min di lettura{{ end }}
   </p>
+  {{ end }}
 
   {{ .Content }}
 
