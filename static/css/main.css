@@ -173,9 +173,23 @@ h1{
      farebbe comparire un rettangolo rigato nel vuoto a destra.
      Cosi' invece la scatola finisce dove finisce il testo. */
   width: fit-content; max-width: 34ch;
-  position: relative;
+  position: relative; z-index: 0;
   text-shadow: 0 0 14px rgba(204,255,0,.4), 0 0 40px rgba(204,255,0,.16);
 }
+
+/* IL PIANO DEL TITOLO.
+   La velatura del titolo sborda di 30 px per coprire l'alone, e
+   quei 30 px finiscono sopra a chi gli sta vicino: sotto il
+   sottotitolo, che comincia a 14 px, e sopra il prompt, che finisce
+   a 8 px. Risultato: la loro prima riga veniva rigata.
+
+   Non basta posizionarli tutti: a parita' di livello vince l'ordine
+   del documento, quindi cio' che sta PRIMA del titolo perderebbe
+   comunque. Serve che il titolo stia su un piano piu' basso di tutti
+   gli altri blocchi, e che la velatura resti chiusa dentro quel
+   piano. Lo z-index sul titolo serve proprio a questo: crea il piano
+   che tiene dentro la velatura. */
+.contenuto > *, .contenuto article > *{ position: relative; z-index: 1; }
 
 /* LE RIGHE SUL TITOLO.
    Tutto il resto del contenuto sta SOPRA al vetro e resta nitido; il
