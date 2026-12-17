@@ -56,7 +56,18 @@
 
 *{ box-sizing: border-box; }
 
-html{ -webkit-text-size-adjust: 100%; }
+html{
+  -webkit-text-size-adjust: 100%;
+  /* Lo spazio della barra di scorrimento e' sempre riservato, anche
+     quando la barra non c'e'. Senza, le pagine corte (una sezione con
+     pochi articoli) non scorrono e hanno la finestra larga una
+     quindicina di pixel in piu' di quelle lunghe: lo schermo cambiava
+     misura passando da una sezione a un articolo, e dove la larghezza
+     e' gia' al massimo si spostava comunque di lato, perche' e'
+     centrato. Nei browser con barre sovrapposte, come Safari su Mac,
+     questa riga non fa niente: li' il problema non esiste. */
+  scrollbar-gutter: stable;
+}
 
 body{
   margin: 0;
