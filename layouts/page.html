@@ -43,18 +43,30 @@
   {{/* L'invito sta in CODA e non in testa: un link prima del testo e'
        una via d'uscita, e si offre al lettore di andarsene prima che
        abbia letto. Qui arriva quando ha appena finito.
-       Compare solo se telegram e' valorizzato in hugo.toml, e si puo'
-       togliere da una singola pagina con "coda: false" nel suo front
-       matter: su "Chi sono" l'invito a commentare non ha senso, non
-       c'e' niente su cui dire la propria.
+       Compare solo se telegram e' valorizzato in hugo.toml. Il campo
+       "coda" nel front matter della singola pagina ha tre stati:
+
+         assente    l'invito normale, quello di fine articolo
+         false      niente coda: su "Chi sono" non c'e' un articolo
+                    su cui dire la propria
+         "canale"   l'invito al canale, per la pagina dei contatti,
+                    dove non si e' appena finito di leggere niente e
+                    quindi ha senso spiegare cos'e' il canale
 
        ne .Params.coda false e non "if .Params.coda": il campo non
-       esiste quasi mai, e un campo mancante e' falso, quindi la coda
-       sparirebbe ovunque.                                           */}}
+       esiste quasi mai, e un campo mancante e' falso, quindi con l'if
+       la coda sparirebbe ovunque.                                   */}}
   {{ if ne .Params.coda false }}
   {{ with .Site.Params.telegram }}
   <p class="coda">
+    {{- if eq $.Params.coda "canale" }}
+    {{/* qui il link prende solo la parola, non tutta la frase: la
+         frase e' lunga e sottolinearla per intero sembrerebbe un
+         errore di formattazione piu' che un invito. */}}
+    Entra nel canale <a href="{{ . }}" rel="noopener">{{ partial "aereo.html" . }}Telegram</a> per discutere assieme e restare aggiornato sugli ultimi articoli pubblicati!
+    {{- else }}
     <a href="{{ . }}" rel="noopener">{{ partial "aereo.html" . }}Fammi sapere la tua su Telegram!</a>
+    {{- end }}
   </p>
   {{ end }}
   {{ end }}
