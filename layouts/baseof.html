@@ -32,11 +32,13 @@
   <div class="in">
 
     <a class="marchio" href="{{ $linea.casa | relURL }}" aria-label="{{ $linea.nome }}">
-      {{/* Il marchio della linea Press e' la versione nuova, in PNG
-           con trasparenza. Studio ha ancora il suo vecchio SVG: finche'
-           non ne esiste una versione in questa veste, entrando li' il
-           marchio stona. */}}
-      {{ $img := cond (eq $linea.slug "studio") "img/marchio-studio.svg" "img/marchio-cyber.png" }}
+      {{/* Un marchio per linea, nella veste nuova. Tutti e due sono
+           montati allo stesso modo: le lettere dell'SVG originale, il
+           disegno nuovo nelle coordinate esatte di quello vecchio, e
+           la parola arancione sopra. Le due sorgenti avevano lo stesso
+           riquadro e il disegno nella stessa identica posizione, quindi
+           i numeri del montaggio sono gli stessi per entrambi. */}}
+      {{ $img := cond (eq $linea.slug "studio") "img/marchio-studio-cyber.png" "img/marchio-cyber.png" }}
       <img src="{{ $img | relURL }}" alt="{{ $linea.nome }}">
     </a>
 
