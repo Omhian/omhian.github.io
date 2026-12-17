@@ -5,11 +5,10 @@ defaultContentLanguage = "it"
 
 [params]
   # Indirizzo del canale: finche' e' vuoto, l'invito in coda non compare.
-  # ATTENZIONE: questo e' un segnaposto, il canale non esiste ancora e il
-  # link porta a una pagina vuota di Telegram. Serve solo a far vedere
-  # com'e' fatto l'invito in fondo all'articolo. Da sostituire col vero
-  # indirizzo, o da rimettere a "" per farlo sparire.
-  telegram = "https://t.me/heliophobiapress"
+  # E' un link d'invito (quelli con il +), non un nome pubblico: vale
+  # finche' non lo revochi da Telegram. Se un giorno smette di
+  # funzionare, e' quasi sempre perche' e' stato revocato o rigenerato.
+  telegram = "https://t.me/+mMaFDksfn41mYjk0"
   descrizione = "Giochi da tavolo, GDR ed editoriali."
 
 # La barra verde sotto il marchio.
