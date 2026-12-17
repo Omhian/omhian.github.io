@@ -37,8 +37,19 @@
   /* Niente clamp qui dentro: in un monospaziato il corpo decide
      quanti caratteri entrano in riga, e preferisco deciderlo io a
      due misure fisse invece di lasciarlo scivolare di continuo. */
-  --corpo: 14px;
-  --riga:  19px;          /* 1,36 di interlinea: stretta, come chiesto */
+  --corpo: 16px;
+  --riga:  22px;          /* 1,375 di interlinea: stretta, come chiesto */
+
+  /* Le misure minori, legate al corpo invece che scritte in pixel.
+     Prima erano numeri fissi, e alzando il corpo sarebbero rimaste
+     dov'erano rompendo le proporzioni. Cosi' invece il carattere del
+     sito si cambia in una riga sola, qui sopra. */
+  --minuto:  calc(var(--corpo) * 0.70);   /* permessi, piede, dati */
+  --piccolo: calc(var(--corpo) * 0.79);   /* prompt, sigla, totale */
+  --medio:   calc(var(--corpo) * 0.86);   /* sottotitolo, coda */
+  --grande:  calc(var(--corpo) * 1.22);   /* titoli di secondo livello */
+  --titolo:  calc(var(--corpo) * 2.44);   /* il titolo dell'articolo */
+  --riga-piccola: calc(var(--riga) * 0.78);
   --bordo: 46px;          /* il margine interno dello schermo */
   --colonne: 80;          /* la larghezza del terminale, in caratteri */
 }
@@ -120,7 +131,7 @@ body{
 /* La riga di comando. white-space:nowrap perche' un percorso spezzato
    a meta' parola non sembra un a capo, sembra un errore. */
 .riga{
-  font-size: 12px; line-height: 17px; letter-spacing: .05em;
+  font-size: var(--piccolo); line-height: var(--riga-piccola); letter-spacing: .05em;
   white-space: nowrap; color: var(--verde-cupo);
   margin: 0 0 8px; overflow: hidden; text-overflow: ellipsis;
 }
@@ -143,7 +154,7 @@ body{
 .cartelle{ margin: 0 0 26px; }
 .cartelle .dir{
   margin: 7px 0 0; display: flex; flex-wrap: wrap; gap: 8px 26px;
-  font-size: 13px; line-height: var(--riga);
+  font-size: var(--medio); line-height: var(--riga);
 }
 .cartelle .dir a{
   color: var(--verde); text-decoration: none;
@@ -181,7 +192,7 @@ a:hover{ background: var(--verde); color: #0B0B0B; }
 h1 .ultimo{ white-space: nowrap; }
 
 h1{
-  font-size: 34px; line-height: 42px; font-weight: 400;
+  font-size: var(--titolo); line-height: calc(var(--riga) * 2); font-weight: 400;
   color: var(--verde); margin: 0 0 14px;
   /* fit-content e non solo max-width: la velatura qui sotto copre la
      SCATOLA del titolo, e una scatola larga 34ch su un titolo corto
@@ -236,11 +247,11 @@ h2, h3, h4{
   font-weight: 400; color: var(--verde); margin: calc(var(--riga) * 2) 0 var(--riga);
   line-height: var(--riga);
 }
-h2{ font-size: 19px; line-height: 24px; }
-h3{ font-size: 16px; }
+h2{ font-size: var(--grande); line-height: calc(var(--riga) * 1.1); }
+h3{ font-size: calc(var(--corpo) * 1.05); }
 h4{ font-size: var(--corpo); color: var(--verde-cupo); letter-spacing: .1em; }
 
-.sigla{ color: var(--arancio); font-size: 12px; letter-spacing: .24em; margin: 0 0 12px; }
+.sigla{ color: var(--arancio); font-size: var(--piccolo); letter-spacing: .24em; margin: 0 0 12px; }
 .sigla a{ color: var(--arancio); text-decoration: none; }
 .sigla /* Il verde pieno al passaggio del mouse e' la selezione di un
    terminale, e funziona sul testo. Su un link che contiene
@@ -255,10 +266,10 @@ a:hover{ background: var(--verde); color: #0B0B0B; }
 .marchio img{ transition: filter .18s ease; }
 @media (prefers-reduced-motion: reduce){ .marchio img{ transition: none } }
 
-.sottotitolo{ font-size: 13px; line-height: var(--riga); color: #9A9A8A; margin: 0 0 20px; }
+.sottotitolo{ font-size: var(--medio); line-height: var(--riga); color: #9A9A8A; margin: 0 0 20px; }
 
 .dati{
-  font-size: 11px; line-height: 17px; letter-spacing: .14em; color: var(--verde-cupo);
+  font-size: var(--minuto); line-height: var(--riga-piccola); letter-spacing: .14em; color: var(--verde-cupo);
   border-top: 1px solid rgba(126,155,60,.27);
   border-bottom: 1px solid rgba(126,155,60,.27);
   padding: 8px 0; margin: 0 0 26px;
@@ -290,7 +301,7 @@ hr{ border: 0; border-top: 1px solid rgba(126,155,60,.27); margin: calc(var(--ri
 
 figure{ margin: 0 0 var(--riga); }
 figcaption{
-  font-size: 11px; line-height: 17px; color: var(--grigio-cupo);
+  font-size: var(--minuto); line-height: var(--riga-piccola); color: var(--grigio-cupo);
   letter-spacing: .04em; margin-top: 6px;
 }
 
@@ -311,7 +322,7 @@ figcaption{
 .schermata{
   display: flex; align-items: center; gap: 14px;
   margin: calc(var(--riga)*2) 0; color: var(--verde-cupo);
-  font-size: 11px; letter-spacing: .2em;
+  font-size: var(--minuto); letter-spacing: .2em;
 }
 .schermata::before, .schermata::after{
   content: ""; flex: 1; border-top: 1px solid rgba(126,155,60,.27);
@@ -319,7 +330,7 @@ figcaption{
 
 /* ---------- L'ELENCO, CHE E' UN ls -l ---------- */
 
-.totale{ font-size: 12px; color: var(--verde-cupo); letter-spacing: .1em; margin: 0 0 22px; }
+.totale{ font-size: var(--piccolo); color: var(--verde-cupo); letter-spacing: .1em; margin: 0 0 22px; }
 
 .elenco{ list-style: none; margin: 0; padding: 0; }
 .elenco li{
@@ -348,14 +359,14 @@ figcaption{
 
 /* la riga alla ls -l: permessi, proprietario, peso, data, nome del file */
 .ls{
-  font-size: 11.5px; line-height: 17px; color: var(--grigio-cupo);
+  font-size: calc(var(--corpo) * 0.74); line-height: var(--riga-piccola); color: var(--grigio-cupo);
   margin: 0 0 8px;
 }
 .ls .perm{ color: var(--verde-fondo); }
 .ls .file{ color: var(--verde); text-decoration: none; }
 .ls .file:hover{ background: var(--verde); color: #0B0B0B; }
 
-.elenco h2{ font-size: 19px; line-height: 24px; margin: 0 0 7px; }
+.elenco h2{ font-size: var(--grande); line-height: calc(var(--riga) * 1.1); margin: 0 0 7px; }
 .elenco h2 a{
   color: var(--bianco); text-decoration: none;
   border-bottom: 1px solid rgba(253,253,251,.2);
@@ -379,20 +390,20 @@ a:hover{ background: var(--verde); color: #0B0B0B; }
 .coda{
   margin: calc(var(--riga)*2) 0 0; padding-top: 16px;
   border-top: 1px solid rgba(126,155,60,.27);
-  font-size: 13px; color: var(--verde-cupo);
+  font-size: var(--medio); color: var(--verde-cupo);
 }
 .coda a{ color: var(--arancio); text-decoration: none; border-bottom: 1px solid rgba(255,74,28,.47); }
 .coda a:hover{ background: var(--verde); color: #0B0B0B; border-bottom-color: transparent; }
 .aereo{ width: 1em; height: 1em; vertical-align: -.12em; margin-right: .45em; }
 
-.fine{ margin: 26px 0 0; font-size: 12px; color: var(--verde-cupo); }
+.fine{ margin: 26px 0 0; font-size: var(--piccolo); color: var(--verde-cupo); }
 
 .piede{
   margin-top: 22px; padding-top: 14px;
   border-top: 1px solid rgba(126,155,60,.2);
-  font-size: 11px; line-height: 17px; color: var(--grigio-cupo);
+  font-size: var(--minuto); line-height: var(--riga-piccola); color: var(--grigio-cupo);
 }
-.piede p{ margin: 0; font-size: 11px; line-height: 17px; color: inherit; }
+.piede p{ margin: 0; font-size: var(--minuto); line-height: var(--riga-piccola); color: inherit; }
 .piede a{ color: var(--verde-cupo); text-decoration: none; }
 .piede /* Il verde pieno al passaggio del mouse e' la selezione di un
    terminale, e funziona sul testo. Su un link che contiene
@@ -409,7 +420,7 @@ a:hover{ background: var(--verde); color: #0B0B0B; }
 
 .firma{ display: flex; gap: 14px; align-items: flex-start; margin: calc(var(--riga)*2) 0 0; }
 .firma img{ width: 56px; height: 56px; object-fit: cover; border: 1px solid rgba(126,155,60,.3); }
-.firma p{ margin: 0; color: var(--grigio); font-size: 13px; }
+.firma p{ margin: 0; color: var(--grigio); font-size: var(--medio); }
 
 /* ---------- TELEFONO ---------- */
 
@@ -419,16 +430,16 @@ a:hover{ background: var(--verde); color: #0B0B0B; }
   .crt{ border-radius: 10px; box-shadow: 0 0 0 5px #0C0C0E, 0 0 0 6px rgba(126,155,60,.2),
         0 0 40px rgba(204,255,0,.16), inset 0 0 80px rgba(0,0,0,.75); }
   .in{ padding: 20px var(--bordo) 32px; }
-  h1{ font-size: 24px; line-height: 30px; }
+  h1{ font-size: calc(var(--corpo) * 1.72); line-height: calc(var(--riga) * 1.4); }
   /* il prompt non entra in una riga sola: qui si lascia andare a capo,
      perche' tagliarlo con i puntini nasconderebbe dove sei */
-  .riga{ white-space: normal; font-size: 11px; }
+  .riga{ white-space: normal; font-size: var(--minuto); }
   .anteprima{ width: 92px; margin: 2px 16px 8px 0; }
   .elenco li.alterna .anteprima{ margin: 2px 0 8px 16px; }
   .anteprima img{ height: 92px; }
   .anteprima::before{ top: 5px; left: 5px; }
   .elenco li.alterna .anteprima::before{ left: auto; right: 5px; }
-  .ls{ font-size: 10px; letter-spacing: 0; }
+  .ls{ font-size: calc(var(--corpo) * 0.64); letter-spacing: 0; }
   /* su schermo stretto un'immagine flottante al 44% lascia due parole
      per riga accanto: meglio a tutta larghezza */
   .lato, .lato--sinistra, .lato--terzo{ float: none; width: 100%; margin: 0 0 var(--riga); }
