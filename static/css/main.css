@@ -84,6 +84,11 @@ body{
   content: ""; position: absolute; inset: 0;
   background: repeating-linear-gradient(to bottom,
     rgba(255,255,255,.085) 0 1px, transparent 1px 3px);
+  /* ancorata alla finestra e non all'elemento: cosi' e' in fase con
+     la velatura del titolo, che e' ancorata allo stesso riferimento.
+     E' anche piu' vero: in un tubo catodico le righe sono del monitor,
+     non del testo, e restano ferme mentre il contenuto scorre. */
+  background-attachment: fixed;
 }
 .vetro::after{
   content: ""; position: absolute; inset: 0;
@@ -162,8 +167,41 @@ h1 .ultimo{ white-space: nowrap; }
 
 h1{
   font-size: 34px; line-height: 42px; font-weight: 400;
-  color: var(--verde); margin: 0 0 14px; max-width: 34ch;
+  color: var(--verde); margin: 0 0 14px;
+  /* fit-content e non solo max-width: la velatura qui sotto copre la
+     SCATOLA del titolo, e una scatola larga 34ch su un titolo corto
+     farebbe comparire un rettangolo rigato nel vuoto a destra.
+     Cosi' invece la scatola finisce dove finisce il testo. */
+  width: fit-content; max-width: 34ch;
+  position: relative;
   text-shadow: 0 0 14px rgba(204,255,0,.4), 0 0 40px rgba(204,255,0,.16);
+}
+
+/* LE RIGHE SUL TITOLO.
+   Tutto il resto del contenuto sta SOPRA al vetro e resta nitido; il
+   titolo no, lui se le prende. E' l'unica cosa che emette luce, e in
+   un tubo catodico la luce e' fatta di righe: velarlo lo fa sembrare
+   acceso davvero invece che scritto in verde.
+   Stesso passo del vetro (1 px di riga ogni 3), ma piu' marcate,
+   perche' qui sotto c'e' il verde pieno e non il nero. */
+h1::after{
+  /* inset negativo e non 0: l'alone del titolo esce dalla sua scatola
+     (text-shadow arriva a 40 px), e una velatura che si ferma al bordo
+     lascia meta' alone rigato e meta' no, con una cucitura visibile.
+     Sul fondo quasi nero la velatura toglie 3 livelli su 255, cioe'
+     niente: puo' sbordare senza disegnare rettangoli. */
+  content: ""; position: absolute; inset: -30px -14px; pointer-events: none;
+  /* Invertita rispetto al vetro, e per forza: il vetro accende 1 px
+     ogni 3 e lascia spenti gli altri 2, quindi sul titolo va lasciato
+     libero quel px acceso e vanno scuriti i 2 spenti. Al contrario la
+     riga scura cadrebbe proprio dove lo schermo illumina. */
+  background: repeating-linear-gradient(to bottom,
+    transparent 0 1px, rgba(0,0,0,.40) 1px 3px);
+  /* stesso ancoraggio del vetro: senza, le righe del titolo partono
+     dalla cima del titolo e quelle del vetro dalla cima dello schermo,
+     e lo scarto fra le due cade dove capita (misurato: 2,67 px su una
+     pagina, 1,67 su un'altra) lasciando una cucitura visibile. */
+  background-attachment: fixed;
 }
 h2, h3, h4{
   font-weight: 400; color: var(--verde); margin: calc(var(--riga) * 2) 0 var(--riga);
