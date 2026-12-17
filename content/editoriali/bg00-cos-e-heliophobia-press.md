@@ -1,5 +1,8 @@
 ---
 title: "Cos'e' heliophobia press?"
+# SEGNAPOSTO, da riscrivere: e' una parafrasi di due righe del tuo
+# stesso testo, messa qui solo per far vedere come viene il sottotitolo.
+sottotitolo: "Un sito per dare voce al bambino che è dentro di me, e per smettere di fare questi discorsi solo con me stesso."
 serie: "BG"
 numero: 0
 date: 2026-12-11

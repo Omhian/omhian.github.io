@@ -4,8 +4,12 @@ title = "Heliophobia Press"
 defaultContentLanguage = "it"
 
 [params]
-  # indirizzo del canale: finche' e' vuoto, l'invito in coda non compare
-  telegram = ""
+  # Indirizzo del canale: finche' e' vuoto, l'invito in coda non compare.
+  # ATTENZIONE: questo e' un segnaposto, il canale non esiste ancora e il
+  # link porta a una pagina vuota di Telegram. Serve solo a far vedere
+  # com'e' fatto l'invito in fondo all'articolo. Da sostituire col vero
+  # indirizzo, o da rimettere a "" per farlo sparire.
+  telegram = "https://t.me/heliophobiapress"
   descrizione = "Giochi da tavolo, GDR ed editoriali."
 
 # La barra verde sotto il marchio.

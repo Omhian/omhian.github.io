@@ -249,6 +249,16 @@ body{
   font-weight: normal;
   letter-spacing: 0;   /* azzera il -0.02em di .foglio h1: li' serve a
                           stringere Archivo, qui chiuderebbe la macchina */
+
+  /* Un filo piu' grasso. Special Elite ha un peso solo, il regolare:
+     un font-weight:700 lo farebbe simulare al browser, che lo ingrossa
+     di brutto e gli toglie l'irregolarita' da battuta. Ingrossare il
+     tratto da' lo stesso effetto ma dosabile, come premere il tasto un
+     po' piu' forte. In em e non in px, cosi' scala col titolo: su
+     telefono il titolo dimezza, e mezzo pixel fisso li' peserebbe il
+     doppio. La larghezza del testo non cambia (misurato), quindi la
+     regola delle due parole resta valida.                            */
+  -webkit-text-stroke: 0.011em currentColor;
 }
 
 /* IL SOTTOTITOLO: stesso carattere, corpo e interlinea del testo, in
