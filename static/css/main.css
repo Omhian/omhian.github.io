@@ -1,610 +1,339 @@
-/* =========================================================
-   Heliophobia Press
-   Fondo nero, barra verde, foglio bianco.
-   Corpo a 80 caratteri su griglia di 32 righe.
-   ========================================================= */
+/* ============================================================
+   HELIOPHOBIA PRESS — il terminale
+
+   Il sito non e' piu' un foglio su una scrivania: e' uno schermo
+   a fosfori. Il foglio bianco non e' sparito del tutto, e' diventato
+   il colore della luce: il testo e' #FDFDFB, cioe' l'identico bianco
+   che prima era la carta.
+
+   Tre regole che reggono tutto il file:
+
+   1. Lo schermo e' un OGGETTO. Ha una cornice, un vetro curvo e un
+      alone. Non e' uno sfondo.
+
+   2. Le righe di scansione stanno DIETRO al contenuto (.vetro ha
+      z-index 0, .in ha z-index 2). Se stessero sopra righerebbero
+      anche il testo, il marchio e le foto, e a dodici minuti di
+      lettura si paga. Cosi' invece lo schermo e' rigato ma il
+      contenuto resta nitido.
+
+   3. L'unica cosa che emette luce e' il titolo. Il testo del corpo
+      non ha ombre: un'ombra sotto ogni lettera, su un articolo
+      lungo, stanca e basta.
+   ============================================================ */
 
 :root{
-  --nero:      #0B0B0B;
+  --fuori:     #030304;   /* la stanza intorno allo schermo */
+  --schermo:   #08080A;   /* il vetro spento */
+  --bianco:    #FDFDFB;   /* il bianco che prima era la carta */
+  --grigio:    #B9B9AA;   /* testo secondario */
+  --grigio-cupo:#6F6F5E;  /* i metadati del listato */
   --verde:     #CCFF00;
-  --verde-cupo:#7A9B00;
+  --verde-cupo:#7E9B3C;   /* i prompt, le righe di separazione */
+  --verde-fondo:#4F5F2C;  /* i permessi nel listato: ci sono ma non contano */
   --arancio:   #FF4A1C;
-  /* L'arancio del marchio, ma per il TESTO sulla carta. Il brand puro
-     sul foglio fa 3,30:1 di contrasto, sotto la soglia di 4,5:1 sotto
-     cui il testo piccolo non si legge bene; questo fa 4,84:1 e a corpo
-     piccolo si distingue appena. Serve solo dove l'arancio e' testo da
-     leggere: per bordi, sottolineature e ombre resta var(--arancio),
-     che li' il contrasto non e' un problema, e sul fondo nero del sito
-     il brand puro va benissimo com'e'. */
-  --arancio-testo: #D13708;
-  --foglio:    #FDFDFB;
-  --inchiostro:#16160F;
-  --indaco:    #2B2A8C;   /* secondo inchiostro: il grassetto */
+  --indaco:    #2B2A8C;
 
-  /* --- la griglia ---
-     Archivo. Il corpo e' tarato perche' l'altezza della lettera x
-     resti quella di prima: 14,7 px di Archivo si leggono come i 17
-     di Anonymous Pro, perche' Archivo ha la x molto piu' grande.
-
-     Il carattere non e' piu' monospaziato, quindi ch non vale piu'
-     un carattere: un testo italiano in Archivo occupa in media
-     0,42 em per carattere, spazi compresi. 80 caratteri sono
-     80 x 0,42 = 33,6 volte il corpo.                            */
-  --corpo: clamp(12.5px, 1.95vw, 14.7px);
-  --riga: calc(var(--corpo) * 1.19);   /* 17,5 px a corpo pieno */
-  --schermata: 20;                     /* altezza delle immagini a
-                                          schermata intera, in righe:
-                                          20 x 17,5 = 350 px, circa 1,7:1
-                                          sulla larghezza del foglio   */
-  /* La misura: una sola larghezza. Il testo riempie il foglio, con un
-     margine sobrio intorno. --colonne e' --corpo * 40, cioe' circa 95
-     caratteri: un testo italiano in Archivo avanza in media 0,42 em,
-     quindi 40 / 0,42 = 95. Se cambi carattere quel 40 va rifatto.
-
-     95 caratteri sono piu' della misura di lettura consigliata, che sta
-     fra 45 e 75. E' il prezzo delle immagini al vivo: un'immagine che
-     occupa un terzo lascia al testo circa 58 caratteri, e sotto i 50 il
-     giustificato comincia ad aprire buchi.                           */
-  --colonne: calc(var(--corpo) * 40);
-  --margine: calc(var(--riga) * 3);
-
-  /* copertina: vedi la sezione omonima piu' sotto */
-  /* La copertina mostra l'immagine INTERA, mai ritagliata: l'altezza
-     non e' un numero fisso, segue dalla larghezza della finestra e dal
-     rapporto dell'immagine. Cosi' su uno schermo stretto non si perde
-     meta' foto, che e' quello che succedeva con un'altezza fissa.
-     Il rapporto NON deve per forza essere quello dell'immagine: se e'
-     piu' largo, l'immagine viene ritagliata sopra e sotto. A 4,05 su
-     un'immagine 16:9 si perdeva il 56% dell'altezza e sembrava
-     schiacciata. A 2,5 se ne perde il 29%.                           */
-  --copertina-rapporto: 2.5;
-  --copertina: calc(100vw / var(--copertina-rapporto));
-  --sotto:     calc(var(--copertina) / 3);                 /* il foglio sale di un terzo */
-  --corsa:     calc(var(--copertina) - var(--sotto));
+  /* Niente clamp qui dentro: in un monospaziato il corpo decide
+     quanti caratteri entrano in riga, e preferisco deciderlo io a
+     due misure fisse invece di lasciarlo scivolare di continuo. */
+  --corpo: 14px;
+  --riga:  19px;          /* 1,36 di interlinea: stretta, come chiesto */
+  --bordo: 46px;          /* il margine interno dello schermo */
 }
 
 *{ box-sizing: border-box; }
+
 html{ -webkit-text-size-adjust: 100%; }
 
 body{
   margin: 0;
-  /* Il piano di mogano del tavolo su cui sta la macchina da scrivere:
-     nero pieno con la fibra appena accennata. Tassello da 512 px che si
-     ripete senza giunta perche' la fibra e' fatta di sole sinusoidi a
-     frequenza intera, che si richiudono da sole ai bordi. Con una
-     fotografia di legno la giunta si vedrebbe a ogni ripetizione.     */
-  background: var(--nero) url("../img/mogano.png") repeat;
-  color: var(--inchiostro);
-  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--fuori);
+  font-family: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
   font-size: var(--corpo);
   line-height: var(--riga);
+  color: var(--bianco);
+  padding: 34px 20px 60px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
 }
 
-/* ---------- testata ---------- */
+/* ---------- LO SCHERMO ---------- */
 
-/* niente fondo proprio: altrimenti coprirebbe la grana del body */
-.testata{ padding: calc(var(--riga)*1.5) 1rem 0; text-align: center; }
-/* block e non inline-block: da inline si porta dietro lo spazio
-   della riga di testo sotto la base, e sotto al marchio si apriva un
-   vuoto che non veniva da nessun margine */
-.marchio{ display: block; margin: 0 auto; width: 100%; max-width: calc(var(--colonne) + var(--margine)*2); }
-.marchio svg,
-.marchio img{ display: block; width: 100%; height: auto; }
-
-/* ---------- barra verde ---------- */
-
-/* larga quanto il foglio, non quanto la finestra */
-.barra{
+.crt{
   width: 100%;
-  max-width: calc(var(--colonne) + var(--margine)*2);
-  margin: 0 auto;
-  background: var(--verde);
-}
-.barra ul{
-  margin: 0; padding: 0 var(--margine); list-style: none;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5em;
-}
-.barra a{
-  display: block; padding: 0.55em 0;
-  color: var(--nero); text-decoration: none;
-  font-size: 0.8em; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-}
-.barra a:hover, .barra a.attivo{ box-shadow: inset 0 -4px 0 var(--arancio); }
-
-/* ---------- foglio bianco ---------- */
-
-.foglio{
-  /* Giustificato, e quindi sillabato: senza sillabazione il giustificato
-     apre buchi fra le parole, e in italiano le parole sono lunghe.
-     La lingua la dichiara <html lang="it">, cosi' il browser spezza
-     secondo le regole italiane.                                      */
-  text-align: justify;
-  hyphens: auto;
-  -webkit-hyphens: auto;
-  /* le ultime righe di un paragrafo non restano con una parola sola */
-  text-wrap: pretty;
-  width: 100%;
-  max-width: calc(var(--colonne) + var(--margine)*2);
-  margin: var(--riga) auto 0;   /* stacco dalla barra verde */
-  background: var(--foglio);
-  /* verticale sulla griglia, orizzontale libero: solo i margini
-     verticali devono cadere su multipli di riga */
-  padding: calc(var(--riga) * 2) var(--margine);
+  max-width: 900px;
+  background: var(--schermo);
+  border: 1px solid rgba(126,155,60,.33);
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 7px #0C0C0E,                    /* la scocca */
+    0 0 0 8px rgba(126,155,60,.2),        /* il filo di luce sul bordo */
+    0 0 70px rgba(204,255,0,.20),         /* l'alone nella stanza */
+    inset 0 0 120px rgba(0,0,0,.75);      /* il vetro che scurisce ai lati */
 }
 
-/* ---------- copertina ---------- */
-
-/*
-   Tre momenti:
-   1. in cima la foto prende tutta la larghezza della finestra, e il
-      foglio parte gia' un po' sopra il suo bordo basso;
-   2. scorrendo, la foto resta appesa in cima e il foglio le sale
-      sopra: la si continua a vedere ai lati, fuori dal foglio;
-   3. poi se ne va per sempre, e in fondo resta la macchina.
-
-   La foto sta ferma con position:sticky. Perche' sticky abbia una
-   corsa serve che la cassa intorno sia piu' alta della foto: la
-   differenza, --corsa, e' esattamente quanto la foto resta appesa.
-   Finita quella, la cassa se la porta via e non torna piu'.
-
-   --sotto e' di quanto il foglio sale sopra il bordo basso della foto.
-   Il foglio risale di --corsa + --sotto perche' deve recuperare tutta
-   la corsa, che altrimenti si vedrebbe come mogano vuoto.
-*/
-.cima{
-  height: calc(var(--copertina) + var(--corsa));
-  margin-top: var(--riga);   /* lo stesso stacco dalla barra verde */
+/* Il vetro: righe di scansione e curvatura. Sta a z-index 0, cioe'
+   SOTTO al contenuto, ed e' tutto il trucco di questo foglio di
+   stile. pointer-events:none perche' non deve rubare i clic. */
+.vetro{ position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.vetro::before{
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(to bottom,
+    rgba(255,255,255,.085) 0 1px, transparent 1px 3px);
 }
-.cima img{
-  position: sticky; top: 0; z-index: 0;
-  display: block; width: 100%; height: var(--copertina);
-  object-fit: cover;
-}
-/* z-index: senza, il foglio e la foto sono entrambi posizionati e
-   vince l'ultimo in ordine di documento — che e' il foglio, ma per
-   caso. Meglio dirlo. */
-.foglio--cima{
-  position: relative; z-index: 1;
-  margin-top: calc((var(--corsa) + var(--sotto)) * -1);
+.vetro::after{
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(130% 115% at 50% 50%,
+    transparent 54%, rgba(0,0,0,.72) 100%);
 }
 
-.foglio h1, .foglio h2, .foglio h3,
-.foglio figcaption, .foglio .firma{
-  text-align: left; hyphens: none;   /* su poche parole il giustificato
-                                        non ha niente da distribuire */
+.in{
+  position: relative; z-index: 2;
+  padding: 34px var(--bordo) 46px;
 }
 
-/* ---------- ogni blocco e' multiplo di riga ---------- */
+/* ---------- IL MARCHIO ---------- */
 
-.foglio p,
-.foglio ul,
-.foglio ol,
-.foglio blockquote{ margin: 0 0 var(--riga); max-width: var(--colonne); }
+/* Largo quanto lo schermo: e' lui a dare la misura a tutto il resto. */
+.marchio{ display: block; margin: 4px 0 24px; }
+.marchio img{ width: 100%; height: auto; display: block; }
 
-.foglio h1{
-  font-size: 1.7em; line-height: calc(var(--riga) * 2);
-  margin: 0 0 var(--riga); max-width: var(--colonne);
-  letter-spacing: -0.02em;
-}
-.foglio h2{
-  font-size: 1.15em; line-height: var(--riga);
-  margin: calc(var(--riga) * 2) 0 var(--riga); max-width: var(--colonne);
-  text-transform: uppercase; letter-spacing: 0.08em;
-}
-.foglio h3{ font-size: 1em; line-height: var(--riga); margin: var(--riga) 0 0; max-width: var(--colonne); }
+/* ---------- I PROMPT ---------- */
 
-.foglio ul, .foglio ol{ padding-left: 2ch; }
-.foglio li{ margin: 0; }
-
-.foglio strong, .foglio b{ color: var(--indaco); }
-
-.foglio a{ color: var(--inchiostro); text-decoration-color: var(--arancio); text-underline-offset: 3px; }
-.foglio a:hover{ background: var(--verde); }
-
-.meta{
-  font-size: 0.8em; letter-spacing: 0.06em; text-transform: uppercase;
-  color: #6B6B5E; margin: 0 0 var(--riga); max-width: var(--colonne);
-}
-
-/* ---------- la testata dell'articolo ---------- */
-
-/* IL TITOLO.
-   La misura non e' scelta a occhio: viene da una regola, cioe' che un
-   titolo di due parole arrivi a meta' riga. Misurando i contorni veri
-   di Special Elite, due parole italiane medie occupano 6,39 em, e
-   meta' riga sono 6,39 em di titolo: quindi
-
-       titolo = larghezza della riga / (6,39 * 2) = larghezza / 12,78
-
-   La larghezza da dividere e' quella VERA, non var(--colonne): sotto i
-   680 px circa il foglio e' piu' stretto della colonna massima, e
-   dividendo per il massimo il titolo sborderebbe dal foglio. E' lo
-   stesso motivo per cui la macchina da scrivere usa min().
-
-   L'interlinea e' 7/3 di riga. ATTENZIONE, e' una scelta consapevole
-   con un prezzo: 7/3 vale per OGNI riga del titolo, quindi l'altezza
-   totale cade su un numero intero di righe di griglia solo quando le
-   righe del titolo sono un multiplo di tre.
-
-       1 riga  -> 2,33 righe   fuori di 1/3
-       2 righe -> 4,67 righe   fuori di 2/3
-       3 righe -> 7,00 righe   in griglia
-       4 righe -> 9,33 righe   fuori di 1/3
-
-   Negli altri casi tutto cio' che sta sotto scende di una frazione di
-   riga, in blocco. Dentro l'articolo non si disallinea niente, perche'
-   le distanze interne restano multipli di riga: cambia solo la quota a
-   cui parte il testo, da un articolo all'altro.
-
-   Non e' aggirabile: il CSS non sa quante righe occupa un titolo, e
-   quindi non puo' compensare il resto. Gli unici valori che tengono la
-   griglia con qualunque titolo sono i numeri interi di righe (2 o 3).
-   Se un giorno lo scarto da' fastidio, si cambia qui e basta.        */
-.foglio h1.titolo{
-  font-family: 'Special Elite', 'Courier New', monospace;
-  font-size: calc(min(var(--colonne), 100vw - var(--margine) * 2) / 12.78);
-  line-height: calc(var(--riga) * 7 / 3);
-  margin: 0 0 var(--riga);
-  max-width: var(--colonne);
-  font-weight: normal;
-  letter-spacing: 0;   /* azzera il -0.02em di .foglio h1: li' serve a
-                          stringere Archivo, qui chiuderebbe la macchina */
-
-  /* Un filo piu' grasso. Special Elite ha un peso solo, il regolare:
-     un font-weight:700 lo farebbe simulare al browser, che lo ingrossa
-     di brutto e gli toglie l'irregolarita' da battuta. Ingrossare il
-     tratto da' lo stesso effetto ma dosabile, come premere il tasto un
-     po' piu' forte. In em e non in px, cosi' scala col titolo: su
-     telefono il titolo dimezza, e mezzo pixel fisso li' peserebbe il
-     doppio. La larghezza del testo non cambia (misurato), quindi la
-     regola delle due parole resta valida.                            */
-  -webkit-text-stroke: 0.011em currentColor;
-}
-
-/* IL SOTTOTITOLO: stesso carattere, corpo e interlinea del testo, in
-   corsivo. Il grigio e' piu' chiaro dell'inchiostro ma tiene 8,8:1 di
-   contrasto sulla carta, cioe' il livello AAA anche a corpo piccolo. */
-.sottotitolo{
-  font-style: italic;
-  font-size: 1em;
-  line-height: var(--riga);
-  color: #4A4A3E;
-  margin: 0 0 var(--riga);
-  max-width: var(--colonne);
-}
-
-/* LA SIGLA DELLA SERIE, in testa alla riga dei dati.
-   display:inline e non inline-block: un inline-block con riempimento
-   verticale alza la riga che lo contiene, e la riga dati passerebbe da
-   una riga di griglia a una e mezza, sfasando tutto l'articolo sotto.
-   Un inline disegna ma non alza.
-
-   E' un link vero, alla pagina della collana: era l'unico modo di
-   usare l'arancio qui senza che la sigla sembrasse cliccabile per
-   sbaglio, visto che sul foglio l'arancio e' gia' il colore dei
-   link.                                                              */
-.meta .serie{
-  display: inline;
-  color: var(--arancio-testo);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  margin-right: 0.2em;
-  text-decoration: none;
-}
-.meta .serie:hover{ background: var(--verde); color: var(--inchiostro); }
-
-/* l'invito al canale, in coda all'articolo */
-.coda{
-  margin: calc(var(--riga) * 2) 0 0;
-  padding: var(--riga) 0 0;
-  border-top: 3px solid var(--verde);
-  max-width: var(--colonne);
-  text-align: left;
-}
-.coda a{ color: var(--arancio-testo); font-weight: 600; }
-.aereo{
-  width: 1em; height: 1em; vertical-align: -0.12em;
-  margin-right: 0.45em;
-}
-
-blockquote{ padding-left: 2ch; border-left: 3px solid var(--arancio); }
-
-hr{
-  border: 0; height: var(--riga); margin: 0;
-  background: repeating-linear-gradient(to right,
-    var(--nero) 0 8px, transparent 8px 16px);
-  background-position: 0 center; background-size: 100% 2px; background-repeat: no-repeat;
-}
-
-/* ---------- immagini: una schermata intera, 24 righe ---------- */
-
-.foglio img{
-  display: block;
-  width: calc(100% + var(--margine) * 2);
-  margin-left: calc(var(--margine) * -1);
-  margin-right: calc(var(--margine) * -1);
-  margin-bottom: var(--riga);
-  height: calc(var(--riga) * var(--schermata));
-  object-fit: cover;
+/* La riga di comando. white-space:nowrap perche' un percorso spezzato
+   a meta' parola non sembra un a capo, sembra un errore. */
+.riga{
+  font-size: 12px; line-height: 17px; letter-spacing: .05em;
+  white-space: nowrap; color: var(--verde-cupo);
+  margin: 0 0 8px; overflow: hidden; text-overflow: ellipsis;
+  /* max-width:none perche' .riga e' un <p>: ereditava il limite di
+     78ch dei paragrafi, che a corpo 12px vale circa 560px, e i
+     percorsi piu' lunghi finivano troncati pur avendo spazio. */
   max-width: none;
 }
+.riga b{ color: var(--verde); font-weight: 400; }
 
-/* ---------- immagine al vivo con testo intorno ----------
-   Tocca il bordo del foglio da un lato, il testo le scorre accanto.
-   L'altezza e' sempre un numero intero di righe, cosi' il testo che
-   riprende sotto resta in fase con la griglia.                        */
-
-.lato{
-  float: right; clear: right;
-  /* un terzo e non meta': a meta' il testo accanto scende sotto i
-     cinquanta caratteri e il giustificato comincia ad aprire buchi */
-  width: 38%;
-  margin: 0 calc(var(--margine) * -1) var(--riga) var(--margine);
+/* Il cursore che lampeggia. Chi ha chiesto meno animazioni nel
+   sistema non lo vede lampeggiare, ma lo vede. */
+.cur{
+  display: inline-block; width: .5em; height: .85em;
+  background: var(--verde); vertical-align: -.1em; margin-left: .2em;
+  animation: batte 1.1s steps(1) infinite;
 }
-.lato--sinistra{
-  float: left; clear: left;
-  margin: 0 var(--margine) var(--riga) calc(var(--margine) * -1);
+@keyframes batte{ 50%{ opacity: 0 } }
+@media (prefers-reduced-motion: reduce){ .cur{ animation: none } }
+
+.sep{ border: 0; border-top: 1px solid rgba(126,155,60,.27); margin: 20px 0 24px; }
+
+/* ---------- LE SEZIONI, CHE SONO CARTELLE ---------- */
+
+.cartelle{ margin: 0 0 26px; }
+.cartelle .dir{
+  margin: 7px 0 0; display: flex; flex-wrap: wrap; gap: 8px 26px;
+  font-size: 13px; line-height: var(--riga);
 }
-.lato--terzo{ width: 30%; }
-.lato--meta{  width: 52%; }
-
-.foglio .lato img{
-  display: block; width: 100%; max-width: none;
-  margin: 0; object-fit: cover;
-  height: calc(var(--riga) * var(--righe, 12));
+.cartelle .dir a{
+  color: var(--verde); text-decoration: none;
+  border-bottom: 1px solid rgba(204,255,0,.33);
 }
-/* La didascalia puo' andare a capo quanto vuole: ogni sua riga e' alta
-   una riga di griglia, quindi il conto torna comunque.
-
-   Niente padding che le rubi spazio: sotto un'immagine larga il 38% di
-   una colonna da 588 px restano 223 px, cioe' una trentina di
-   caratteri, e cinquanta di padding se ne mangiavano un quarto per
-   niente. Anche la spaziatura fra lettere scende: a questo corpo e a
-   questa larghezza 0,08em costava quasi una parola per riga.
-
-   hyphens: auto perche' qui le parole lunghe dell'italiano non hanno
-   dove andare, e senza sillabazione una sola parola larga spingerebbe
-   tutte le altre a capo.                                             */
-.lato figcaption{
-  color: #6B6B5E; font-size: 0.78em; letter-spacing: 0.03em;
-  hyphens: auto; -webkit-hyphens: auto;
-  /* Rientro dal lato al vivo, se no la didascalia parte dal bordo del
-     foglio e non si allinea a niente: l'immagine puo' sbordare, il
-     testo no. Costa larghezza a una colonna gia' stretta, ma
-     l'allineamento viene prima.                                      */
-  padding-right: var(--margine);
-}
-.lato--sinistra figcaption{ padding-right: 0; padding-left: var(--margine); }
-
-/* un titolo non si affianca mai a un'immagine: ricomincia sotto */
-.foglio h2, .foglio h3{ clear: both; }
-
-/* ---------- immagine a mezza schermata ----------
-   Larga quanto le altre, alta esattamente 12 righe: taglia la pagina
-   a meta' invece di riempirla.                                        */
-
-.foglio .mezza{ clear: both; margin: 0 0 var(--riga); }
-.foglio .mezza img{
-  height: calc(var(--riga) * 12);
-  margin-bottom: 0;
-}
-.foglio .mezza figcaption{
-  color: #6B6B5E; font-size: 0.78em; letter-spacing: 0.03em;
+.cartelle .dir a:hover{ border-bottom-color: var(--verde); }
+/* la cartella in cui sei: evidenziata come una selezione in un terminale */
+.cartelle .dir a.qui{
+  background: var(--verde); color: #0B0B0B; border: 0; padding: 0 5px;
 }
 
-/* ---------- separatore di schermata, esplicito ---------- */
+/* ---------- IL TESTO ---------- */
 
+p, li{ font-size: var(--corpo); line-height: var(--riga); color: var(--bianco); }
+p{ margin: 0 0 var(--riga); max-width: 78ch; }
+
+a{ color: var(--arancio); }
+a:hover{ background: var(--verde); color: #0B0B0B; }
+
+/* IL TITOLO: l'unica cosa che emette luce in tutta la pagina. */
+/* L'ultima parola del titolo e il cursore stanno insieme: senza, se
+   il titolo riempie la riga il cursore va a capo da solo e sembra un
+   errore invece che un terminale. */
+h1 .ultimo{ white-space: nowrap; }
+
+h1{
+  font-size: 34px; line-height: 42px; font-weight: 400;
+  color: var(--verde); margin: 0 0 14px; max-width: 34ch;
+  text-shadow: 0 0 14px rgba(204,255,0,.4), 0 0 40px rgba(204,255,0,.16);
+}
+h2, h3, h4{
+  font-weight: 400; color: var(--verde); margin: calc(var(--riga) * 2) 0 var(--riga);
+  line-height: var(--riga);
+}
+h2{ font-size: 19px; line-height: 24px; }
+h3{ font-size: 16px; }
+h4{ font-size: var(--corpo); color: var(--verde-cupo); letter-spacing: .1em; }
+
+.sigla{ color: var(--arancio); font-size: 12px; letter-spacing: .24em; margin: 0 0 12px; }
+.sigla a{ color: var(--arancio); text-decoration: none; }
+.sigla a:hover{ background: var(--verde); color: #0B0B0B; }
+
+.sottotitolo{ font-size: 13px; line-height: var(--riga); color: #9A9A8A; max-width: 64ch; margin: 0 0 20px; }
+
+.dati{
+  font-size: 11px; line-height: 17px; letter-spacing: .14em; color: var(--verde-cupo);
+  border-top: 1px solid rgba(126,155,60,.27);
+  border-bottom: 1px solid rgba(126,155,60,.27);
+  padding: 8px 0; margin: 0 0 26px;
+  /* max-width:none perche' .dati e' un <p>, e a corpo 11px il limite
+     di 78ch dei paragrafi faceva finire i due filetti a meta' schermo */
+  max-width: none;
+}
+.dati .min{ color: var(--arancio); }
+
+ul, ol{ margin: 0 0 var(--riga); padding-left: 2.2ch; max-width: 78ch; }
+li{ margin: 0 0 4px; }
+
+blockquote{
+  margin: var(--riga) 0; padding: 0 0 0 16px;
+  border-left: 2px solid var(--verde-cupo); color: var(--grigio);
+}
+
+code{ color: var(--verde); background: rgba(204,255,0,.07); padding: 0 .3em; }
+pre{
+  background: #050506; border: 1px solid rgba(126,155,60,.2);
+  padding: 14px 16px; overflow-x: auto; margin: 0 0 var(--riga);
+}
+pre code{ background: none; padding: 0; color: var(--bianco); }
+
+hr{ border: 0; border-top: 1px solid rgba(126,155,60,.27); margin: calc(var(--riga)*2) 0; }
+
+/* ---------- IMMAGINI ---------- */
+
+/* Niente righe di scansione sopra: stanno nello stesso strato del
+   testo, quindi restano pulite. */
+.contenuto img{ max-width: 100%; height: auto; display: block; }
+
+figure{ margin: 0 0 var(--riga); }
+figcaption{
+  font-size: 11px; line-height: 17px; color: var(--grigio-cupo);
+  letter-spacing: .04em; margin-top: 6px;
+}
+
+/* la copertina dell'articolo: larga quanto lo schermo, col filo verde */
+.copertina{ margin: 0 0 var(--riga); border: 1px solid rgba(126,155,60,.3); }
+.copertina img{ width: 100%; height: auto; display: block; }
+
+/* shortcode: immagine su un lato, col testo che le scorre accanto */
+.lato{ float: right; width: 44%; margin: 4px 0 var(--riga) 26px; }
+.lato--sinistra{ float: left; margin: 4px 26px var(--riga) 0; }
+.lato--terzo{ width: 33%; }
+.lato img{ width: 100%; height: auto; display: block; }
+
+/* shortcode: immagine a tutta larghezza */
+.mezza img{ width: 100%; height: auto; display: block; }
+
+/* shortcode: stacco fra due parti dell'articolo */
 .schermata{
-  clear: both;
-  height: var(--riga);
-  margin: 0 0 var(--riga);
-  display: flex; align-items: center; gap: 1ch;
-  color: var(--verde-cupo);
-  font-size: 0.75em; letter-spacing: 0.2em; text-transform: uppercase;
-  white-space: nowrap; overflow: hidden;
+  display: flex; align-items: center; gap: 14px;
+  margin: calc(var(--riga)*2) 0; color: var(--verde-cupo);
+  font-size: 11px; letter-spacing: .2em;
 }
 .schermata::before, .schermata::after{
-  content: ""; flex: 1; height: 2px;
-  background: repeating-linear-gradient(to right, var(--nero) 0 6px, transparent 6px 12px);
+  content: ""; flex: 1; border-top: 1px solid rgba(126,155,60,.27);
 }
 
-/* ---------- codice ---------- */
+/* ---------- L'ELENCO, CHE E' UN ls -l ---------- */
 
-/* Il codice sborda fino al bordo del foglio, come le immagini, e
-   scorre di lato invece di andare a capo: andare a capo spezzerebbe
-   l'allineamento, che e' l'unica ragione per cui sta in monospaziato. */
-pre{
-  width: calc(100% + var(--margine) * 2);
-  margin: 0 calc(var(--margine) * -1) var(--riga);
-  padding: var(--riga) var(--margine);
-  overflow-x: auto;
-  background: var(--nero); color: var(--verde);
-  text-align: left; hyphens: none;
-}
-pre, code{ font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
-p code{ background: #EDEDE5; padding: 0 0.3ch; }
+.totale{ font-size: 12px; color: var(--verde-cupo); letter-spacing: .1em; margin: 0 0 22px; }
 
-/* ---------- elenco articoli ---------- */
-
-/* L'anteprima e' quadrata e alta 8 righe, quindi cade sulla griglia
-   come tutto il resto. La foto e' la copertina dell'articolo, ritagliata
-   al centro: da un'immagine 4:1 resta la fascia centrale.             */
-/* .foglio .elenco e non .elenco: .foglio ul ha padding-left 2ch per
-   gli elenchi puntati nel testo, ed e' piu' specifica di .elenco da
-   sola. Con la regola debole l'elenco partiva 17 px dentro, e la voce
-   con la foto a sinistra risultava spostata rispetto a quella con la
-   foto a destra.                                                     */
-.foglio .elenco{ --anteprima: calc(var(--riga) * 11); list-style: none; margin: 0; padding: 0; }
-/* float e non flex: col flex il testo resta incolonnato accanto alla
-   foto per tutta l'altezza della voce, e su schermo stretto gli
-   restano trenta caratteri per riga. Col float il testo gira intorno
-   alla foto e poi RIPRENDE A TUTTA LARGHEZZA sotto, come in un
-   giornale.  flow-root e' quello che fa contenere il float alla voce,
-   se no il bordo sotto passerebbe sopra la foto.                     */
+.elenco{ list-style: none; margin: 0; padding: 0; max-width: none; }
 .elenco li{
-  display: flow-root;
-  margin: 0 0 var(--riga); padding: 0 0 var(--riga);
-  border-bottom: 1px solid #DEDED4; max-width: var(--colonne);
+  display: flow-root;                 /* contiene le anteprime flottanti */
+  border-bottom: 1px solid rgba(126,155,60,.2);
+  padding: 0 0 22px; margin: 0 0 22px;
 }
 .elenco li:last-child{ border-bottom: 0; }
-/* Il blocco verde dietro la foto. Nasce per sbaglio: era lo sfondo
-   :hover dei link, che su uno schermo touch resta attaccato dopo il
-   tap e spuntava fuori storto. Visto che l'effetto piaceva, e' stato
-   reso voluto: piccolo e sempre uguale, non piu' legato al passaggio
-   del dito.
 
-   Lo sfalsamento va verso il TESTO, quindi si specchia quando la foto
-   passa a destra. Mandandolo sempre nella stessa direzione, sulla voce
-   con la foto a destra uscirebbe dalla colonna.                      */
-.elenco{ --sfalso: calc(var(--riga) / 2); }
-.elenco .anteprima{
-  display: block; position: relative;
-  float: left; width: var(--anteprima);
-  margin: 0 var(--margine) var(--riga) 0;
+/* L'anteprima: quadrata, a lato, alternata, con lo sfalso verde dietro.
+   E' l'unica cosa sopravvissuta intatta dal sito di carta. */
+.anteprima{
+  display: block; position: relative; float: left;
+  width: 132px; margin: 4px 26px 10px 0;
 }
-.elenco li.alterna .anteprima{
-  float: right;
-  margin: 0 0 var(--riga) var(--margine);
+.elenco li.alterna .anteprima{ float: right; margin: 4px 0 10px 26px; }
+.anteprima::before{
+  content: ""; position: absolute; top: 8px; left: 8px;
+  width: 100%; height: 100%; background: var(--verde); opacity: .85;
 }
-.elenco .anteprima::before{
-  content: ""; position: absolute;
-  top: var(--sfalso); left: var(--sfalso);
-  width: 100%; height: 100%;
-  background: var(--verde);
+.elenco li.alterna .anteprima::before{ left: auto; right: 8px; }
+.anteprima img{
+  position: relative; display: block;
+  width: 100%; height: 132px; object-fit: cover;
 }
-.elenco li.alterna .anteprima::before{ left: auto; right: var(--sfalso); }
-.elenco .anteprima img{ position: relative; }   /* sopra il blocco verde */
-/* niente evidenziatore sul tap: il blocco verde c'e' gia' sempre */
-.foglio .elenco .anteprima:hover{ background: none; }
-.elenco .anteprima img{
-  display: block; width: var(--anteprima); height: var(--anteprima);
-  object-fit: cover;
-  /* OBBLIGATORIO: .foglio img da' a ogni immagine del foglio due
-     margini negativi per farla sbordare. Qui non va sbordato niente, e
-     senza questo azzeramento succedono tre cose tutte insieme: la foto
-     scivola a sinistra fuori dal suo link (e lo sfondo verde del
-     :hover non le sta piu' sotto), il margine destro negativo tira il
-     testo sotto la foto quando sta a destra, e il margine sotto
-     sballa l'altezza della voce.                                     */
-  margin: 0;
-}
-/* min-width:0 se no il testo giustificato non si lascia stringere e
-   sfonda la riga invece di andare a capo                              */
-/* .foglio h2 ha clear: both, perche' nei pezzi i titoli di paragrafo
-   devono scavalcare le immagini al vivo. Nell'elenco no: il titolo
-   deve stare ACCANTO alla foto, se no la foto resta sola con mezza
-   riga di bianco a fianco. Vale anche per la riga della data.       */
-.elenco .voce{ min-width: 0; }
-.elenco .voce h2{ clear: none; }
-.elenco h2{ margin: 0; font-size: 1.05em; text-transform: none; letter-spacing: 0; }
-.elenco h2 a{ text-decoration: none; }
-.elenco .meta{ margin: 0; }
-.elenco p{ margin: 0; }
+.anteprima:hover{ background: none; }
 
-/* ---------- firma ---------- */
-
-.firma{
-  display: flex; align-items: center; gap: 2ch;
-  margin-top: calc(var(--riga) * 2); padding-top: var(--riga);
-  border-top: 2px solid var(--nero); max-width: var(--colonne);
+/* la riga alla ls -l: permessi, proprietario, peso, data, nome del file */
+.ls{
+  font-size: 11.5px; line-height: 17px; color: var(--grigio-cupo);
+  margin: 0 0 8px; max-width: none;
 }
-.firma img{
-  width: calc(var(--riga)*3); height: calc(var(--riga)*3);
-  margin: 0; border-radius: 50%; object-fit: cover; flex: none;
+.ls .perm{ color: var(--verde-fondo); }
+.ls .file{ color: var(--verde); text-decoration: none; }
+.ls .file:hover{ background: var(--verde); color: #0B0B0B; }
+
+.elenco h2{ font-size: 19px; line-height: 24px; margin: 0 0 7px; }
+.elenco h2 a{
+  color: var(--bianco); text-decoration: none;
+  border-bottom: 1px solid rgba(253,253,251,.2);
 }
-.firma p{ margin: 0; font-size: 0.85em; }
+.elenco h2 a:hover{ background: var(--verde); color: #0B0B0B; }
+.elenco .riass{ color: var(--grigio); max-width: 62ch; margin: 0; }
 
-/* ---------- piede ---------- */
+/* ---------- LA CODA E IL PIEDE ---------- */
 
-/* ---------- la macchina da scrivere in fondo ----------
-   Il foglio bianco del sito e' la carta infilata nel rullo. Perche' il
-   bianco continui senza scalino, la carta disegnata dentro l'immagine
-   deve essere larga quanto il foglio: misurata sul file, va da 373,5 a
-   1578,5 su 1942, cioe' 1205 px, quindi l'immagine va 1942/1205 =
-   1,61296 volte il foglio. (Prima qui c'era 1,6155, preso da un 61,9%
-   arrotondato: faceva un paio di pixel di gradino ai bordi.) La macchina sporge dai due lati, come una macchina vera e'
-   piu' larga del foglio che ci infili.
-   La carta piatta e' alta 68 px su 809, l'8,41%: di tanto l'immagine
-   risale sopra il foglio, cosi' i due bianchi si sovrappongono invece
-   di accostarsi.  0,08406 x 0,41658 x 1,61296 = 0,056478
-   Sotto quei 68 px la carta prosegue avvolgendosi sul rullo, quindi il
-   bordo basso del foglio cade esattamente dove comincia la curva.     */
-
-.macchina{
-  /* La larghezza VERA del foglio, non quella massima: su schermo
-     stretto il foglio non arriva al suo massimo, si ferma alla
-     finestra. Prima qui c'era solo il massimo, quindi su telefono la
-     macchina veniva calcolata per un foglio piu' largo di quello che
-     c'era davvero e la carta non combaciava.                         */
-  --foglio-largo: min(100%, var(--colonne) + var(--margine) * 2);
-
-  display: flex; justify-content: center;
-  overflow: hidden;                 /* la macchina puo' essere piu' larga
-                                       della finestra: si taglia ai lati,
-                                       non fa scorrere la pagina         */
-  /* il -1px copre la riga di bordo che il transform qui sotto lascia
-     sul filo del foglio: senza, resta un filo chiaro largo un pixel */
-  margin-top: calc(var(--foglio-largo) * -0.056478 - 1px);
+.coda{
+  margin: calc(var(--riga)*2) 0 0; padding-top: 16px;
+  border-top: 1px solid rgba(126,155,60,.27);
+  font-size: 13px; color: var(--verde-cupo); max-width: none;
 }
-.macchina img{
-  display: block; height: auto; max-width: none;
-  width: calc(var(--foglio-largo) * 1.6155);
-  /* la carta disegnata non e' centrata esatta nell'immagine: il suo
-     centro sta a 976 contro i 971 dell'immagine, cioe' 5 px a destra,
-     lo 0,2575% della larghezza. Senza questo il bordo bianco fa un
-     gradino dove il foglio del sito passa alla carta dell'immagine. */
-  transform: translateX(-0.2575%);
-}
+.coda a{ color: var(--arancio); text-decoration: none; border-bottom: 1px solid rgba(255,74,28,.47); }
+.coda a:hover{ background: var(--verde); color: #0B0B0B; border-bottom-color: transparent; }
+.aereo{ width: 1em; height: 1em; vertical-align: -.12em; margin-right: .45em; }
 
+.fine{ margin: 26px 0 0; font-size: 12px; color: var(--verde-cupo); }
 
 .piede{
-  padding: calc(var(--riga)*2) 1rem calc(var(--riga)*3);
-  text-align: center; color: var(--verde-cupo);
-  font-size: 0.75em; letter-spacing: 0.1em;
+  margin-top: 22px; padding-top: 14px;
+  border-top: 1px solid rgba(126,155,60,.2);
+  font-size: 11px; line-height: 17px; color: var(--grigio-cupo);
 }
+.piede p{ margin: 0; font-size: 11px; line-height: 17px; color: inherit; max-width: none; }
+.piede a{ color: var(--verde-cupo); text-decoration: none; }
+.piede a:hover{ background: var(--verde); color: #0B0B0B; }
 
-/* senza questa, il link nel piede uscirebbe blu di default */
-.piede a{ color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.piede a:hover{ color: var(--arancio); }
+.firma{ display: flex; gap: 14px; align-items: flex-start; margin: calc(var(--riga)*2) 0 0; }
+.firma img{ width: 56px; height: 56px; object-fit: cover; border: 1px solid rgba(126,155,60,.3); }
+.firma p{ margin: 0; color: var(--grigio); font-size: 13px; }
 
-/* ---------- schermo stretto ----------
-
-   UN SOLO blocco, e in fondo al foglio. Prima ce n'erano due, uno a
-   meta' file, e le sue regole perdevano contro quelle scritte dopo con
-   la stessa specificita': l'anteprima restava a 11 righe anche sul
-   telefono. A parita' di specificita' vince l'ultima regola scritta,
-   anche dentro una media query.                                      */
+/* ---------- TELEFONO ---------- */
 
 @media (max-width: 760px){
-  /* niente fermi del margine: il foglio e' gia' stretto quanto lo
-     schermo, e rientrare ancora lascerebbe un filo di testo */
-  /* Su telefono il corpo del testo non segue piu' la larghezza della
-     finestra: a 1,95vw finiva sul minimo di 12,5 px, che su uno
-     schermo tenuto a trenta centimetri dagli occhi e' troppo piccolo.
-     Qui la colonna e' stretta per forza, quindi tanto vale leggere
-     comodi: a 16 px la riga tiene una cinquantina di caratteri, che
-     e' dentro la misura consigliata — meglio che sul desktop.       */
-  :root{ --corpo: 16px; }
-
-  :root{ --margine: var(--riga); }
-  .barra ul{ gap: 1.4em; }
-
-  /* niente testo in un filo di spazio: a schermo stretto le immagini
-     al vivo tornano piene */
-  .lato{ float: none; width: calc(100% + var(--margine) * 2);
-         margin: 0 calc(var(--margine) * -1) var(--riga); }
-  /* la didascalia rientra a filo del testo, non del bordo al vivo */
-  .lato figcaption,
-  .lato--sinistra figcaption{ padding: 0 var(--margine); }
-
-  /* l'anteprima scende da 11 a 8 righe: a 11 si mangiava meta' della
-     riga e al testo accanto non restava niente */
-  /* 6 righe e non 8: col corpo a 16 px la riga e' piu' alta, e a 8
-     l'anteprima si mangiava meta' della larghezza */
-  .foglio .elenco{ --anteprima: calc(var(--riga) * 6); }
-  /* accanto alla foto restano una trentina di caratteri: giustificare
-     li' apre voragini fra le parole, quindi nell'elenco si allinea a
-     sinistra. Sotto la foto il testo riprende largo, ma cambiare
-     allineamento a meta' paragrafo non si puo' e non si vorrebbe. */
-  .foglio .elenco .voce{ text-align: left; hyphens: none; }
+  :root{ --bordo: 18px; }
+  body{ padding: 14px 10px 40px; }
+  .crt{ border-radius: 10px; box-shadow: 0 0 0 5px #0C0C0E, 0 0 0 6px rgba(126,155,60,.2),
+        0 0 40px rgba(204,255,0,.16), inset 0 0 80px rgba(0,0,0,.75); }
+  .in{ padding: 20px var(--bordo) 32px; }
+  h1{ font-size: 24px; line-height: 30px; }
+  /* il prompt non entra in una riga sola: qui si lascia andare a capo,
+     perche' tagliarlo con i puntini nasconderebbe dove sei */
+  .riga{ white-space: normal; font-size: 11px; }
+  .anteprima{ width: 92px; margin: 2px 16px 8px 0; }
+  .elenco li.alterna .anteprima{ margin: 2px 0 8px 16px; }
+  .anteprima img{ height: 92px; }
+  .anteprima::before{ top: 5px; left: 5px; }
+  .elenco li.alterna .anteprima::before{ left: auto; right: 5px; }
+  .ls{ font-size: 10px; letter-spacing: 0; }
+  /* su schermo stretto un'immagine flottante al 44% lascia due parole
+     per riga accanto: meglio a tutta larghezza */
+  .lato, .lato--sinistra, .lato--terzo{ float: none; width: 100%; margin: 0 0 var(--riga); }
 }

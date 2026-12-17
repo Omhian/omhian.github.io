@@ -1,18 +1,34 @@
-{{/*  Elenco degli articoli, con l'anteprima quadrata a lato.
+{{/*  L'elenco degli articoli, scritto come l'uscita di un ls -l.
+
+      Non e' una decorazione: i dati di un articolo e quelli di un file
+      sono la stessa cosa detta in due lingue. La data e' la data, il
+      peso in K e' la lunghezza del testo, il nome del file e' lo slug.
+      Per questo il listato puo' essere vero invece che finto.
 
       Prende un dict:
-        pagine  le pagine da elencare
-        tipo    true per mostrare anche la sezione nella riga della data
-                (serve in home, dove si mescolano editoriali e giochi)
+        pagine    le pagine da elencare
+        percorso  il percorso da mostrare nel prompt
+        opzioni   le lettere dopo ls (-l, -lt...)
+        tipo      true per mostrare anche la sezione (serve in home,
+                  dove si mescolano editoriali e giochi)
 
-      L'anteprima e' la stessa immagine della copertina dell'articolo,
-      ritagliata a quadrato dal CSS. Si alterna destra e sinistra, ma il
-      conto va avanti SOLO sugli articoli che una copertina ce l'hanno:
-      contando tutti, un articolo senza foto in mezzo spezzerebbe
-      l'alternanza e due di fila finirebbero dalla stessa parte.      */}}
+      L'anteprima si alterna destra e sinistra, ma il conto va avanti
+      SOLO sugli articoli che una copertina ce l'hanno: contandoli
+      tutti, un articolo senza foto spezzerebbe l'alternanza e due di
+      fila finirebbero dalla stessa parte.                            */}}
 
 {{- $pagine := .pagine -}}
 {{- $tipo := .tipo | default false -}}
+{{/* isset e non default: in un template Go anche la stringa vuota e'
+     un valore falso, quindi "default" scatterebbe pure quando il
+     percorso viene passato apposta vuoto (nelle sezioni, dove il cd
+     ci ha gia' portati dentro la cartella). */}}
+{{- $percorso := "~/heliophobia-press/" -}}
+{{- if isset . "percorso" }}{{ $percorso = .percorso }}{{ end -}}
+{{- $opzioni := .opzioni | default "-l" -}}
+
+<p class="riga">visitatore@heliophobia:~$ <b>ls {{ $opzioni }}{{ with $percorso }} {{ . }}{{ end }}</b></p>
+<p class="totale">totale {{ len $pagine }}</p>
 
 <ul class="elenco">
   {{- $n := 0 -}}
@@ -23,22 +39,31 @@
     {{- if $copertina -}}
       {{- $n = add $n 1 -}}
       {{- $destra = eq (mod $n 2) 0 -}}
-    {{- end }}
+    {{- end -}}
+
+    {{/* Il peso: i byte veri del sorgente, non un numero inventato.
+         La virgola al posto del punto perche' il sito e' in italiano,
+         anche quando imita un comando che parla inglese. */}}
+    {{- $b := len $p.RawContent -}}
+    {{- $peso := cond (lt $b 1024) (printf "%d" $b) (replace (printf "%.1fK" (div (float $b) 1024.0)) "." ",") -}}
+
+    {{/* Il nome del file: quello vero quando c'e', altrimenti lo slug. */}}
+    {{- $file := cond (ne $p.File nil) (path.Base $p.File.Path) (printf "%s.md" $p.Slug) -}}
   <li{{ if $destra }} class="alterna"{{ end }}>
     {{- with $copertina }}
     <a class="anteprima" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
       <img src="{{ . | relURL }}" alt="" loading="lazy">
     </a>
     {{- end }}
-    <div class="voce">
-      <h2><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
-      <p class="meta">{{ time.Format "2 January 2006" $p.Date }}{{ if $tipo }} &middot; {{ $p.Type }}{{ end }}</p>
-      {{/* plainify toglie i tag: il riassunto automatico di Hugo si porta
-           dentro blocchi interi, titoli di paragrafo compresi, e in un
-           elenco con le anteprime diventa subito piu' alto della foto.
-           truncate taglia a parola intera.                            */}}
-      <p>{{ $p.Summary | plainify | truncate 320 }}</p>
-    </div>
+    <p class="ls"><span class="perm">-rw-r--r--</span> 1 omhian press
+      {{ $peso }} {{ time.Format "2 Jan 2006" $p.Date }}
+      {{- if $tipo }} {{ $p.Type }}/{{ end }}
+      <a class="file" href="{{ $p.RelPermalink }}">{{ $file }}</a></p>
+    <h2><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+    {{/* plainify toglie i tag: il riassunto automatico di Hugo si
+         porta dentro blocchi interi, titoli compresi, e in un elenco
+         con le anteprime diventa subito piu' alto della foto.      */}}
+    <p class="riass">{{ with $p.Params.sottotitolo }}{{ . }}{{ else }}{{ $p.Summary | plainify | truncate 240 }}{{ end }}</p>
   </li>
   {{- end }}
 </ul>

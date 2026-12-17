@@ -6,62 +6,78 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ block "titolo" . }}{{ (partial "linea.html" .).nome }}{{ end }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.descrizione }}{{ end }}">
+<meta name="theme-color" content="#030304">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400&family=Special+Elite&display=swap" rel="stylesheet">
+{{/* Un carattere solo. Archivo e Special Elite servivano al sito di
+     carta: qui dentro tutto e' terminale, e un terminale ha un
+     carattere a larghezza fissa e basta. Una richiesta in meno da
+     aspettare prima che la pagina si veda. */}}
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ "css/main.css" | relURL }}?v={{ partial "v.html" "css/main.css" }}">
 {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}">{{ end }}
 </head>
 <body>
 
-<header class="testata">
-  {{/* Il marchio cambia con la linea: Studio ha il suo. */}}
-  <a class="marchio" href="{{ $linea.casa | relURL }}" aria-label="{{ $linea.nome }}">
-    <img src="{{ (printf "img/marchio-%s.svg" $linea.slug) | relURL }}"
-         alt="{{ $linea.nome }}" width="1178" height="280">
-  </a>
-</header>
+{{/* LO SCHERMO. Tutto il sito sta qui dentro: non c'e' piu' una
+     testata fuori e un foglio dentro, c'e' un monitor acceso. */}}
+<div class="crt">
 
-<nav class="barra" aria-label="Navigazione principale">
-  <ul>
-    {{/* IsMenuCurrent non aggancia le voci definite per url nel config:
-         si confronta direttamente il percorso della pagina. */}}
-    {{ $qui := .RelPermalink }}
-    {{ range .Site.Menus.main }}
-      {{ $u := .URL | relURL }}
-      {{ $attiva := or (eq $qui $u) (and (ne $u "/") (hasPrefix $qui $u)) }}
-      <li><a href="{{ $u }}"{{ if $attiva }} class="attivo"{{ end }}>{{ .Name }}</a></li>
-    {{ end }}
-  </ul>
-</nav>
+  {{/* Il vetro: righe di scansione e curvatura. Sta PRIMA del
+       contenuto e a z-index 0, quindi il testo gli passa sopra e
+       resta nitido. Se lo si sposta sopra, si righera' anche il
+       marchio e si leggera' peggio: e' una scelta, non un caso. */}}
+  <div class="vetro" aria-hidden="true"></div>
 
-{{/* La copertina. Si accende da sola se la pagina ha "copertina" nel
-     front matter; senza, qui non esce niente e il foglio parte come ha
-     sempre fatto. Il come sta nel CSS, sezione "copertina". */}}
-{{ with .Params.copertina }}
-<div class="cima">
-  <img src="{{ . | relURL }}" width="2400" height="900"
-       {{ with $.Params.copertina_alt }}alt="{{ . }}"{{ else }}alt="" aria-hidden="true"{{ end }}>
+  <div class="in">
+
+    <a class="marchio" href="{{ $linea.casa | relURL }}" aria-label="{{ $linea.nome }}">
+      {{/* Il marchio della linea Press e' la versione nuova, in PNG
+           con trasparenza. Studio ha ancora il suo vecchio SVG: finche'
+           non ne esiste una versione in questa veste, entrando li' il
+           marchio stona. */}}
+      {{ $img := cond (eq $linea.slug "studio") "img/marchio-studio.svg" "img/marchio-cyber.png" }}
+      <img src="{{ $img | relURL }}" alt="{{ $linea.nome }}">
+    </a>
+
+    {{/* LA NAVIGAZIONE: le sezioni sono cartelle, e si arriva alla
+         pagina elencandole. I nomi non sono scritti a mano, vengono
+         dall'indirizzo vero di ogni voce di menu: cosi' quello che
+         il lettore legge e quello che il browser apre non possono
+         divergere. */}}
+    <nav class="cartelle" aria-label="Sezioni">
+      <p class="riga">visitatore@heliophobia:~$ <b>ls ~/heliophobia-press/</b></p>
+      <p class="dir">
+        {{- $qui := .RelPermalink -}}
+        {{- range .Site.Menus.main -}}
+          {{- $u := .URL | relURL -}}
+          {{- $attiva := or (eq $qui $u) (and (ne $u "/") (hasPrefix $qui $u)) -}}
+          {{- $nome := path.Base $u -}}
+          <a href="{{ $u }}"{{ if $attiva }} class="qui" aria-current="page"{{ end }}>{{ $nome }}/</a>
+        {{- end -}}
+      </p>
+    </nav>
+
+    <hr class="sep">
+
+    <div class="contenuto">
+      {{ block "corpo" . }}{{ end }}
+    </div>
+
+    {{/* Il prompt libero in fondo: la pagina e' finita, il terminale
+         aspetta il comando dopo. */}}
+    <p class="fine">visitatore@heliophobia:~$ <span class="cur" aria-hidden="true"></span></p>
+
+    <footer class="piede">
+      <p>&copy; {{ now.Year }} Heliophobia &mdash; Tutti i diritti riservati.
+         &middot; <a href="{{ "/contatti/" | relURL }}">Contatti</a>
+         {{- with .Site.Params.telegram }}
+         &middot; <a href="{{ . }}" rel="noopener">{{ partial "aereo.html" . }}Telegram</a>
+         {{- end }}</p>
+    </footer>
+
+  </div>
 </div>
-{{ end }}
-
-<main class="foglio{{ with .Params.copertina }} foglio--cima{{ end }}">
-  {{ block "corpo" . }}{{ end }}
-</main>
-
-{{/* La macchina da cui esce il foglio. Il foglio bianco del sito e' la
-     carta: finisce qui dentro, dove la carta dell'immagine lo continua. */}}
-<div class="macchina" aria-hidden="true">
-  <img src="{{ "img/macchina.png" | relURL }}?v={{ partial "v.html" "img/macchina.png" }}" alt="" width="1942" height="809" loading="lazy">
-</div>
-
-<footer class="piede">
-  <p>&copy; {{ now.Year }} Heliophobia &mdash; Tutti i diritti riservati.
-     &middot; <a href="{{ "/contatti/" | relURL }}">Contatti</a>
-     {{- with .Site.Params.telegram }}
-     &middot; <a href="{{ . }}" rel="noopener">{{ partial "aereo.html" . }}Telegram</a>
-     {{- end }}</p>
-</footer>
 
 </body>
 </html>

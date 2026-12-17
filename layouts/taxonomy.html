@@ -1,18 +1,19 @@
 {{/*  L'elenco di tutte le serie. Non e' linkata da nessuna parte per
-      ora: esiste perche' Hugo la genera comunque, e perche' il giorno
-      che le collane saranno piu' d'una servira'.                    */}}
+      ora: esiste perche' Hugo la genera comunque.                   */}}
 {{ define "titolo" }}Le serie — {{ (partial "linea.html" .).nome }}{{ end }}
 {{ define "corpo" }}
+<p class="riga">visitatore@heliophobia:~$ <b>ls -l ~/heliophobia-press/serie/</b></p>
 <h1>Le serie</h1>
 {{ with .Content }}{{ . }}{{ end }}
 
+<p class="totale">totale {{ len .Pages }}</p>
 <ul class="elenco">
   {{ range .Pages }}
   <li>
-    <div class="voce">
-      <h2><a href="{{ .RelPermalink }}">{{ .Title | upper }}</a></h2>
-      <p class="meta">{{ len .Pages }} articol{{ if eq (len .Pages) 1 }}o{{ else }}i{{ end }}</p>
-    </div>
+    <p class="ls"><span class="perm">drwxr-xr-x</span> {{ len .Pages }} omhian press
+      <a class="file" href="{{ .RelPermalink }}">{{ .Title | urlize }}/</a></p>
+    <h2><a href="{{ .RelPermalink }}">Serie {{ .Title | upper }}</a></h2>
+    <p class="riass">{{ len .Pages }} articol{{ if eq (len .Pages) 1 }}o{{ else }}i{{ end }}</p>
   </li>
   {{ end }}
 </ul>

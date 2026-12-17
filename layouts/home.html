@@ -1,6 +1,9 @@
 {{ define "corpo" }}
 {{ with .Content }}{{ . }}{{ end }}
 
+{{/* In home si mescolano editoriali e giochi, quindi il listato mostra
+     anche la cartella di provenienza: in un ls -l di piu' cartelle
+     serve sapere da dove viene ogni riga. */}}
 {{ $recenti := first 10 (where .Site.RegularPages "Type" "in" (slice "editoriali" "giochi")) }}
-{{ partial "elenco.html" (dict "pagine" $recenti "tipo" true) }}
+{{ partial "elenco.html" (dict "pagine" $recenti "tipo" true "opzioni" "-lt" "percorso" "~/heliophobia-press/") }}
 {{ end }}
