@@ -3,9 +3,10 @@
       all'ultimo, non dall'ultimo al primo come un blog.             */}}
 {{ define "titolo" }}Serie {{ .Title | upper }} — {{ (partial "linea.html" .).nome }}{{ end }}
 {{ define "corpo" }}
-<h1>Serie {{ .Title | upper }}</h1>
-{{ with .Content }}{{ . }}{{ end }}
+<p class="riga">visitatore@heliophobia:~$ <b>cd ~/heliophobia-press/serie/{{ .Title | urlize }}/</b></p>
 
-{{ partial "elenco.html" (dict "pagine" (.Pages.ByParam "numero")
-      "percorso" (printf "~/heliophobia-press/serie/%s/" (.Title | urlize))) }}
+{{ partial "readme.html" (dict "pagina" . "titolo" false) }}
+<h1>Serie {{ .Title | upper }}</h1>
+
+{{ partial "elenco.html" (dict "pagine" (.Pages.ByParam "numero") "percorso" "") }}
 {{ end }}

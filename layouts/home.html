@@ -1,5 +1,6 @@
 {{ define "corpo" }}
-{{ with .Content }}{{ . }}{{ end }}
+{{/* La presentazione del sito e' il README della cartella radice. */}}
+{{ partial "readme.html" (dict "pagina" . "titolo" false) }}
 
 {{/* In home si mescolano editoriali e giochi, quindi il listato mostra
      anche la cartella di provenienza: in un ls -l di piu' cartelle

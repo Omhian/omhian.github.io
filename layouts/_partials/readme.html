@@ -1,0 +1,27 @@
+{{/*  Il testo di presentazione di una cartella, mostrato come il
+      risultato di un cat del suo README.
+
+      Non e' un vezzo: in una cartella di file il README e' davvero il
+      posto dove si spiega cosa c'e' dentro, quindi la presentazione
+      di una sezione e' gia' un README, e dirlo esplicitamente rende
+      il sito coerente invece che travestito.
+
+      Il titolo sta DENTRO il risultato del cat, non fuori, perche' un
+      README comincia col nome di cio' che descrive.
+
+      Prende un dict:
+        pagina   la pagina di cui mostrare titolo e contenuto
+        titolo   false per non ripetere il titolo (dove sta gia' altrove)
+
+      Se la cartella non ha testo di presentazione, il comando non
+      viene mostrato affatto: scriverlo e non far uscire niente
+      significherebbe mostrare un cat di un file che non esiste.    */}}
+
+{{- $p := .pagina -}}
+{{- $titolo := .titolo | default true -}}
+{{- $testo := trim ($p.Content | plainify) " \n" -}}
+
+{{ if $testo }}<p class="riga">visitatore@heliophobia:~$ <b>cat README.md</b></p>{{ end }}
+
+{{ if $titolo }}<h1>{{ $p.Title }}</h1>{{ end }}
+{{ with $p.Content }}{{ . }}{{ end }}

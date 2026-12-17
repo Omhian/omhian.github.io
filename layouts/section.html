@@ -1,8 +1,8 @@
 {{ define "titolo" }}{{ $l := partial "linea.html" . }}{{ if in $l.nome .Title }}{{ $l.nome }}{{ else }}{{ .Title }} — {{ $l.nome }}{{ end }}{{ end }}
 {{ define "corpo" }}
 <p class="riga">visitatore@heliophobia:~$ <b>cd ~/heliophobia-press/{{ .Section }}/</b></p>
-<h1>{{ .Title }}</h1>
-{{ with .Content }}{{ . }}{{ end }}
+
+{{ partial "readme.html" (dict "pagina" .) }}
 
 {{/* percorso vuoto: il cd qui sopra ci ha gia' portati dentro la
      cartella, e ripeterla nel ls sarebbe come digitarla due volte. */}}
